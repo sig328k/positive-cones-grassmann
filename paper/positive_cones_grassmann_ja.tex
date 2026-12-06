@@ -1,0 +1,466 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[BoldFont={Noto Serif CJK JP Bold},ItalicFont={Noto Serif CJK JP},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\linespread{1.25}
+
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{corollary}[theorem]{系}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{problem}[theorem]{問題}
+\newtheorem{remark}[theorem]{注意}
+\newtheorem*{theoremA}{定理 A}
+\newtheorem*{theoremB}{定理 B}
+\newtheorem*{theoremC}{定理 C}
+\newtheorem*{theoremD}{定理 D}
+\renewcommand{\proofname}{証明}
+\renewcommand{\abstractname}{概要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\appendixname}{付録}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\m}{\mathfrak{m}}
+\newcommand{\n}{\mathfrak{n}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Cl}{\mathrm{Cl}}
+\newcommand{\body}{\operatorname{b}}
+
+\title{\textbf{Grassmann 代数上の正錐}\\[2pt]\large 正の Nagata--Higman 定理と正の無限小の階数}
+\author{Kiyomasa Mitsuya\thanks{ORCID: \url{https://orcid.org/0009-0006-8408-250X}}}
+\date{2026年12月}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+反可換な量から作られる有限次元実代数、とくに Grassmann 代数 $\Lambda_n$ について、加法と乗法の両方と両立する半順序を調べる。まず一般的な\textbf{正の Nagata--Higman 定理}を証明する。標数 $0$ の体上の結合代数の線形部分空間 $L$ のすべての元が $x^N=0$ を満たすならば、任意の正錐 $P$ について、$P\cap L$ の $N$ 個の元の積はつねに $0$ になる。一般の nil 代数では冪零指数が $N^2$ のオーダーになりうるので、正値性は Nagata--Higman の上界を自明な下限値まで潰すことになる。これを $\Lambda_n$ に適用すると、正の冪零元を $\lceil n/2\rceil+1$ 個掛けると必ず $0$ になる。一方、極大イデアル自身の冪零指数は $n+1$ である。具体的な構成により、因子の 1 次部分が線形独立という条件のもとでもこの上界が最良であることを示す。その帰結として、同時に正にできる線形独立な無限小方向の最大数はちょうど $\lceil n/2\rceil$ である。さらに、$\n$ を冪零イデアルとする局所代数 $\R\oplus\n$ 上の $\R$ 倍で閉じた両立順序（すなわち $\R$-錐）では body がつねに非負であることを示す。また、両立する順序の分類を 2 つのデータ（単冪群 $1+\n$ の凸部分半群と、$\n$ 内の正錐）に帰着させ、双対数上の両立する順序をすべて決定し、非自明な両立順序をもつ実 Clifford 代数 $\Cl_{p,q}$ を完全に決定する。
+\end{abstract}
+
+\noindent\textbf{MSC2020:} 06F25（主）; 15A75, 16N40, 16R10, 15A66, 17A70.\\
+\textbf{キーワード:} 半順序環, 正錐, Grassmann 代数, 外積代数, 冪零指数, Nagata--Higman 定理, Clifford 代数, 超可換代数.
+
+\section{序論}
+
+長さ、個数、確率、計量の成分といった通常の物理量は実数であり、それらに対する基本的な操作のひとつは大小の比較である。超対称場の理論や超幾何学では、可換な量（「c 数」）と並んで反可換な量（「a 数」、Grassmann 数）も扱う。物理の文献では超数を body と soul の和に分け、不等式は body にだけ課すのが慣例である。本論文の目的は、反可換な量がそもそもどこまで順序を担えるかを正確に定式化し、証明することである。
+
+自然な代数的枠組みは半順序環である \cite{BirkhoffPierce,Fuchs}。環 $A$ の\textbf{正錐}とは、
+\begin{equation}\label{eq:cone}
+P+P\subseteq P,\qquad PP\subseteq P,\qquad P\cap(-P)=\{0\}
+\end{equation}
+を満たす部分集合 $P$ のことである。このとき $x\le y\iff y-x\in P$ は、加法とも非負元による乗法とも両立する半順序になり、そのような順序はすべてこの形で得られる。実代数ではさらに $\R_{\ge0}P\subseteq P$ を要求することが多く、このとき $P$ を\textbf{$\R$-錐}と呼ぶ。$P\cup(-P)=A$ のとき、順序は\textbf{全順序}である。
+
+初等的な観察として、$x,y\in P$ が反可換なら $xy=0$ である（補題~\ref{lem:anticommuting}）。とくに Grassmann 代数の生成元 $\pm\theta_i$ と $\pm\theta_j$ を同時に正にすることはできない。このことは、反可換性と順序が両立しないことを示唆する。しかし実際はもっと微妙である。生成元を高次の項で摂動すると、独立な無限小方向をいくつも同時に正にでき（例~\ref{ex:basic}）、問題は量的なものになる。本論文の答えは、文献中に見当たらなかったひとつの一般原理に基づく。
+
+\begin{theoremA}[正の Nagata--Higman 定理; 定理~\ref{thm:positiveNH}]
+$A$ を標数 $0$ の体 $F$ 上の結合代数、$L\subseteq A$ をすべての $x\in L$ が $x^N=0$ を満たす $F$-線形部分空間、$P\subseteq A$ を \eqref{eq:cone} を満たす集合とする。このとき、すべての $x_1,\dots,x_N\in P\cap L$ について $x_1x_2\cdots x_N=0$ である。
+\end{theoremA}
+
+Dubnov--Ivanov--Nagata--Higman の定理 \cite{Nagata,Higman} により、恒等式 $x^N=0$ を満たす代数は冪零である。最良の冪零指数 $d(N)$ は、Kuzmin \cite{Kuzmin} と Razmyslov \cite{Razmyslov} により $N(N+1)/2\le d(N)\le N^2$ を満たす。定理 A は、\textbf{正の}元の積に限れば、指数が取りうる最小の値 $N$ まで下がることを主張する。証明は分極と尖り（pointedness）を組み合わせるだけの 2 行だが、Grassmann 代数への帰結は最良である。
+
+$\Lambda_n$ を生成元 $\theta_1,\dots,\theta_n$ の実 Grassmann 代数、$\m=\bigoplus_{k\ge1}\Lambda^k$ をその極大イデアルとする。$\m$ の各元は $x^{\lceil n/2\rceil+1}=0$ を満たすが（補題~\ref{lem:nilindex}）、$\m^n\ne0$ である。
+
+\begin{theoremB}[定理~\ref{thm:grassmann-upper}, \ref{thm:construction}, 系~\ref{cor:rho}]
+$n\ge1$ とし、$N(n)=\lceil n/2\rceil+1$ とおく。
+\begin{enumerate}[label=(\roman*)]
+\item 任意の正錐 $P\subseteq\Lambda_n$ について、$P\cap\m$ の $N(n)$ 個の元の積はすべて $0$ である。
+\item ある $\R$-錐 $P\subseteq\Lambda_n$ は、1 次部分が線形独立な元 $z_1,\dots,z_{N(n)-1}\in P\cap\m$ を含む。とくに $z_1\cdots z_{N(n)-1}\ne0$ である。
+\item したがって\textbf{正の階数}
+\[
+\rho(n)=\max_{P}\ \dim\bigl(\operatorname{span}(P\cap\m)\text{ の }\m/\m^2\text{ への像}\bigr)
+\]
+は $\lceil n/2\rceil$ に等しい。また、$\Lambda_n$ が乗法と両立する全順序をもつのは $n\le1$ のとき、かつそのときに限る。
+\end{enumerate}
+\end{theoremB}
+
+つまり、正の無限小はあたかも可換であるかのように振る舞う。乗法半群 $P\cap\m$ の冪零指数は $\m$ の \textbf{nil 指数}（単独の元のベキに対する上界）以下であり、これは $\m$ 自身の冪零指数のおよそ半分である。しかもこの値は実際に達成される。
+
+残りの結果は可換な部分に関するものである。$\n$ を冪零とする局所代数 $A=\R1\oplus\n$ について、実数成分（\textbf{body}）を $\body(x)$ と書く。
+
+\begin{theoremC}[定理~\ref{thm:body}, \ref{thm:decomposition}, \ref{thm:dual}]
+$A=\R1\oplus\n$ を有限次元実代数、$\n$ を冪零イデアル、$P$ を $\R$-錐とする。このとき、すべての $x\in P$ について $\body(x)\ge0$ である。すなわち body 写像 $A\to\R$ は、両立するすべての半順序に関して単調である。$A$ の $\R$-錐は、両立条件 \eqref{eq:compat} を満たす組 $(K,P_0)$ と一対一に対応する。ここで $K\subseteq\n$ は単冪群 $(1+\n,\cdot)$ の凸部分半群を $x\mapsto1+x$ で $\n$ に移したもの（群演算は $x\circ y=x+y+xy$ となる）、$P_0\subseteq\n$ は $\R$-錐である。双対数 $\R[\varepsilon]/(\varepsilon^2)$ については、すべての $\R$-錐を明示的に列挙する。
+\end{theoremC}
+
+\begin{theoremD}[定理~\ref{thm:clifford}]
+$p+q\ge1$ とする。実 Clifford 代数 $\Cl_{p,q}$ が $\R_{\ge0}1$ に含まれない $\R$-錐をもつのは、$(p,q)\notin\{(0,1),(0,2)\}$ のとき、すなわち $\Cl_{p,q}\cong\C,\HH$ でないとき、かつそのときに限る。
+\end{theoremD}
+
+\subsection*{文献との関係}
+半順序環とその正錐は古典的な対象である \cite{BirkhoffPierce,Fuchs}。半順序環の冪零元は、主に Archimedes 的あるいは束順序の仮定のもとで研究されてきた。たとえば Lavrič \cite{Lavric} は、平方が正である Archimedes 的半順序環において、nil 根基が指数 $3$ 以下で冪零であることを示している（2-ねじれのない場合）。DeMarr--Steger \cite{DeMarrSteger} は、$i^2=-1$ を満たす中心元 $i$ をもつ有限次元実代数が、代数構造と両立する directed な半順序をもたないことを示した。後述の補題~\ref{lem:CH} は directed の仮定を外し、$\HH$ も扱う。本論文で扱う錐は典型的には非 Archimedes 的であり（無限小を含む）、平方の正値性も仮定しない。超数に対する別の正値性として、対合 $\dagger$ を用いて $z=ww^\dagger$ のとき $z\succeq0$ とするものが Alpay--Paiva--Struppa \cite{AlpayPS}（実超数が superpositive であることと body が正であることが同値であることも示されている） で研究されている。これは乗法的閉性ではなく対合によって定義される順序であり、本論文の対象ではない。$\Z/2$ 符号則が普遍的に現れる構造的理由は、テンソル圏に関する Deligne の定理 \cite{Deligne} によって与えられる。我々の知る限り、定理 A、定理 B、および階数公式 $\rho(n)=\lceil n/2\rceil$ は新しい結果である。
+
+\subsection*{構成}
+第~\ref{sec:prelim} 節で記号を定める。第~\ref{sec:NH} 節で定理 A を、第~\ref{sec:local} 節で局所代数（定理 C）を、第~\ref{sec:grassmann} 節で定理 B を、第~\ref{sec:clifford} 節で Clifford 代数を扱う。第~\ref{sec:open} 節で未解決問題を挙げ、付録~\ref{app:computer} で独立な計算機検証について、付録~\ref{app:lean} で証明支援系 Lean による主要な結果の形式化について述べる。
+
+\section{準備}\label{sec:prelim}
+
+特に断らない限り、代数は結合的かつ有限次元とする。正錐については公理 \eqref{eq:cone} のみを用い、$1\in P$ は要求しない。
+
+\begin{lemma}\label{lem:sum-zero}
+$P$ が \eqref{eq:cone} を満たし、$p_1,\dots,p_k\in P$ が $p_1+\dots+p_k=0$ を満たすならば、$p_1=\dots=p_k=0$ である。
+\end{lemma}
+\begin{proof}
+$p_1=-(p_2+\dots+p_k)\in P\cap(-P)=\{0\}$ である。これを繰り返せばよい。
+\end{proof}
+
+\begin{lemma}\label{lem:anticommuting}
+$x,y\in P$ かつ $xy=-yx$ ならば、$xy=yx=0$ である。
+\end{lemma}
+\begin{proof}
+$xy+yx=0$ かつ $xy,yx\in P$ なので、補題~\ref{lem:sum-zero} を適用すればよい。
+\end{proof}
+
+\subsection*{Grassmann 代数}
+$V=\R^n$ の基底を $\theta_1,\dots,\theta_n$ とし、$\Lambda_n=\Lambda(V)$ とおく。$\Lambda_n$ は次数で $\Lambda_n=\bigoplus_{k=0}^n\Lambda^k$ と次数付けられ、偶奇でも $\Lambda_{\bar0}=\bigoplus_{k\text{ 偶}}\Lambda^k$、$\Lambda_{\bar1}=\bigoplus_{k\text{ 奇}}\Lambda^k$ と $\Z/2$ 次数付けられる。$\Lambda_n$ は超可換である。すなわち、偶元は中心元であり、奇元どうしは反可換であり、奇元の平方は $0$ である。極大イデアルは $\m=\bigoplus_{k\ge1}\Lambda^k$ で、$\m^k=\bigoplus_{j\ge k}\Lambda^j$、$\m^{n+1}=0\ne\m^n$ となる。$x\in\m$ を $x=o+e$（$o\in\Lambda_{\bar1}\subseteq\m$、$e\in\Lambda_{\bar0}\cap\m\subseteq\m^2$）と書き、$\Lambda^1=V\cong\m/\m^2$ への成分を $x$ の\textbf{1 次部分}と呼ぶ。$x\in\Lambda_n$ の $\Lambda^0=\R$ 成分 $\body(x)$ を body と呼ぶ。$\body\colon\Lambda_n\to\R$ は代数準同型である。$S=\{s_1<\dots<s_k\}$ に対して $\theta_S=\theta_{s_1}\cdots\theta_{s_k}$ とおく。
+
+\begin{lemma}\label{lem:nilindex}
+$N(n)=\lceil n/2\rceil+1$ とおく。すべての $x\in\m\subseteq\Lambda_n$ は $x^{N(n)}=0$ を満たし、$x^{N(n)-1}\ne0$ となる $x\in\m$ が存在する。
+\end{lemma}
+\begin{proof}
+$x=o+e$ と書く。$e$ は中心元で $o^2=0$ だから、二項展開により $x^k=e^k+k\,o\,e^{k-1}\in\m^{2k}+\m^{2k-1}=\m^{2k-1}$ である。これは $2k-1>n$、すなわち $k\ge N(n)$ のとき $0$ になる。最良性を示すため、$s=\lfloor n/2\rfloor$、$e=\sum_{j=1}^{s}\theta_{2j-1}\theta_{2j}$ とおくと、$e^s=s!\,\theta_1\cdots\theta_{2s}\ne0$ である。$n=2s$ なら $x=e$ とすればよい。$n=2s+1$ なら $x=\theta_n+e$ とすると、$x^{s+1}=e^{s+1}+(s+1)\theta_ne^s=(s+1)!\,\theta_n\theta_1\cdots\theta_{2s}\ne0$ となる。
+\end{proof}
+
+\section{正の Nagata--Higman 定理}\label{sec:NH}
+
+\begin{theorem}\label{thm:positiveNH}
+$A$ を標数 $0$ の体 $F$ 上の結合代数（単位元や有限次元性は仮定しない）とする。$L\subseteq A$ をすべての $x\in L$ が $x^N=0$ を満たす $F$-部分空間、$P\subseteq A$ を \eqref{eq:cone} を満たす集合とする。このとき、すべての $x_1,\dots,x_N\in P\cap L$ とすべての $\sigma\in S_N$ について
+\[
+x_{\sigma(1)}x_{\sigma(2)}\cdots x_{\sigma(N)}=0
+\]
+が成り立つ。したがって、$P\cap L$ の元を $N$ 個以上掛けた積はすべて $0$ である。
+\end{theorem}
+
+\begin{proof}
+$t=(t_1,\dots,t_N)\in F^N$ に対して $\sum_it_ix_i\in L$ だから、すべての $t\in F^N$ について
+\[
+0=\Bigl(\sum_{i=1}^Nt_ix_i\Bigr)^N=\sum_{\alpha}t^{\alpha}c_\alpha
+\]
+が成り立つ。ここで $c_\alpha\in A$ は、各文字の重複度が $\alpha$ で与えられる語すべての和である。無限体上の多項式写像 $F^N\to A$ が恒等的に $0$ なら、その係数はすべて $0$ である。$\alpha=(1,\dots,1)$ の係数から、分極された恒等式
+\[
+\sum_{\sigma\in S_N}x_{\sigma(1)}\cdots x_{\sigma(N)}=0
+\]
+が得られる。各項は $P$ の元の積なので $P$ に属する。補題~\ref{lem:sum-zero} により、各項は $0$ である。$N$ 個より多い因子の積は、$N$ 個の因子の積を先頭部分として含むので、やはり $0$ である。
+\end{proof}
+
+\begin{remark}\label{rem:NH}
+(1) 公理 \eqref{eq:cone} 以外は何も使っていない。スカラー倍での閉性、単位元、Archimedes 性はいずれも不要である。
+
+(2) 標数 $0$ で有界指数 $N$ の nil 代数の冪零指数は $N(N+1)/2$ にもなりうるし（Kuzmin \cite{Kuzmin}）、上界は $N^2$ である（Razmyslov \cite{Razmyslov}。$N\ge3$ で $N^2-2$ とする改良が最近発表された \cite{Goel}）。定理~\ref{thm:positiveNH} によれば、正の元に限ると指数は $N$ 以下になる。$P\cap L$ が $x^{N-1}\ne0$ となる $x$ を含むなら、この値は最良である。
+
+(3) 同じ議論から次の原理が得られる。$L$ 上で多重線形恒等式 $\sum_{\sigma}c_\sigma x_{\sigma(1)}\cdots x_{\sigma(m)}=0$（すべての $c_\sigma\in\Q_{\ge0}$）が成り立つならば、$x_i\in P\cap L$ のとき、$c_\sigma>0$ であるすべての $\sigma$ について $x_{\sigma(1)}\cdots x_{\sigma(m)}=0$ である（$P$ は有理数倍で閉じているとは限らないので、まず共通分母 $D$ を掛ける。すると $Dc_\sigma\in\Z_{\ge0}$ であり、$P$ の元の積 $w$ について $Dc_\sigma\,w=w+\dots+w\in P$ となる。補題~\ref{lem:sum-zero} より $Dc_\sigma x_{\sigma(1)}\cdots x_{\sigma(m)}=0$ であり、標数 $0$ なので $Dc_\sigma$ で割ればよい）。
+\end{remark}
+
+超可換代数では、分極された恒等式を具体的に書き下せる。これにより Grassmann 代数での上界がどこから来るかが分かり、後の定理~\ref{thm:grassmann-upper} の別証明も得られる。
+
+\begin{proposition}[対称化恒等式]\label{prop:symmetrization}
+$A=A_{\bar0}\oplus A_{\bar1}$ を標数 $0$ の体上の超可換代数とし、$i=1,\dots,r$ について $z_i=o_i+e_i$（$o_i\in A_{\bar1}$、$e_i\in A_{\bar0}$）とする。$B\subseteq R=\{1,\dots,r\}$ に対して $e_B=\prod_{i\in B}e_i$ とおくと、
+\[
+\sum_{\sigma\in S_r}z_{\sigma(1)}\cdots z_{\sigma(r)}=r!\Bigl(e_R+\sum_{i=1}^{r}o_i\,e_{R\setminus\{i\}}\Bigr)
+\]
+が成り立つ。
+\end{proposition}
+
+\begin{proof}
+各語を展開する。$e_i$ は中心元なので、文字の部分集合 $C\subseteq R$ の位置で奇部分を選ぶと、寄与は $e_{R\setminus C}$ と、$o_c$（$c\in C$）を $\sigma$ が誘導する順に掛けた積との積になる。奇元は反可換なので、後者の積は $\sgn(\sigma|_C)\,o_C$ に等しい。ここで $o_C$ は添字の昇順の積、$\sigma|_C\in S_{|C|}$ は $C$ 上に誘導される並び方である。よって
+\[
+\sum_{\sigma}z_{\sigma(1)}\cdots z_{\sigma(r)}=\sum_{C\subseteq R}\Bigl(\sum_{\sigma\in S_r}\sgn(\sigma|_C)\Bigr)o_Ce_{R\setminus C}
+\]
+となる。$\sigma$ が $S_r$ 上一様なら $\sigma|_C$ は $S_{|C|}$ 上一様なので、内側の和は $|C|\ge2$ のとき $0$、$|C|\le1$ のとき $r!$ である。
+\end{proof}
+
+\section{局所代数}\label{sec:local}
+
+この節では、$A=\R1\oplus\n$ を有限次元実代数、$\n$ を冪零な両側イデアルとし、射影 $\body\colon A\to\R$（代数準同型）を考える。錐はすべて $\R$-錐とする。
+
+\begin{theorem}\label{thm:body}
+$P$ が $A$ の $\R$-錐ならば、すべての $x\in P$ について $\body(x)\ge0$ である。同値な言い方をすると、$\R_{\ge0}P\subseteq P$ を満たす $A$ 上の両立半順序では、$x\le y$ ならば $\body(x)\le\body(y)$ である。
+\end{theorem}
+
+\begin{proof}
+$\body(a)=-\alpha<0$ となる $a\in P$ があると仮定する。$t=1-u$（$u\in\n$）として $a=-\alpha t$ と書き、$u^m\ne0$ となる最大の $m\ge0$ をとる（$u^0=1$）。$a$ のベキどうしは可換である。$j\ge1$、$k\ge0$ に対して $f_{j,k}=(-1)^jt^ju^k$ とおくと、$f_{j,0}=\alpha^{-j}a^j\in P$ である。また $1-t=u$ より
+\[
+f_{j,k}+f_{j+1,k}=(-1)^jt^ju^k(1-t)=f_{j,k+1}
+\]
+なので、$k$ についての帰納法によりすべての $f_{j,k}$ は $P$ に属する。$u^{m+1}=0$ より $t^ju^m=u^m$ だから、$f_{1,m}=-u^m$ と $f_{2,m}=u^m$ がともに $P$ に属する。$u^m\ne0$ なので、これは $P\cap(-P)=\{0\}$ に反する。
+\end{proof}
+
+$U=1+\n$ は乗法について群（単冪群）をなす。その演算を $x\circ y=x+y+xy$ により $\n$ に移すと、$(1+x)(1+y)=1+x\circ y$ となる。
+
+\begin{theorem}\label{thm:decomposition}
+$\R$-錐 $P\subseteq A$ に対して
+\[
+P_0=P\cap\n,\qquad K=\{x\in\n:\ 1+x\in P\}
+\]
+とおく。このとき $P=\{0\}\cup\R_{>0}(1+K)\cup P_0$ である。さらに、$K$ は凸で $K\circ K\subseteq K$ を満たし、$P_0$ は $\n$ に含まれる $\R$-錐であって、
+\begin{equation}\label{eq:compat}
+K+P_0\subseteq K,\qquad (1+K)P_0\subseteq P_0,\qquad P_0(1+K)\subseteq P_0
+\end{equation}
+が成り立つ。逆に、このような組 $(K,P_0)$ に対して $\{0\}\cup\R_{>0}(1+K)\cup P_0$ は $\R$-錐である。2 つの対応は互いに逆である。
+\end{theorem}
+
+\begin{proof}
+定理~\ref{thm:body} より、各 $x\in P\setminus\n$ は $\body(x)>0$ を満たすので、$x=\body(x)(1+k)$（$k\in K$）と書ける。凸性は $a(1+x)+b(1+y)=(a+b)\bigl(1+\tfrac{ax+by}{a+b}\bigr)$ から、半群性は $(1+x)(1+y)=1+x\circ y$ から従う。$z\in P_0$ について $(1+k)+z\in P\cap(1+\n)$ であることから、$K+P_0\subseteq K$ が従う。$\n$ はイデアルなので、\eqref{eq:compat} に現れる積は $P\cap\n=P_0$ に属する。逆向きについて、$Q=\{0\}\cup\R_{>0}(1+K)\cup P_0$ とおく。$a,b>0$、$k,k'\in K$、$z,z'\in P_0$ に対し、凸性から $a(1+k)+b(1+k')=(a+b)\bigl(1+\tfrac{ak+bk'}{a+b}\bigr)\in Q$、$z/a\in P_0$ と $K+P_0\subseteq K$ から $a(1+k)+z=a\bigl(1+(k+z/a)\bigr)\in Q$、さらに $a(1+k)\cdot b(1+k')=ab(1+k\circ k')\in Q$ であり、\eqref{eq:compat} より $a(1+k)z\in P_0$、$z\,a(1+k)\in P_0$、また $z+z',zz'\in P_0$ である。正のスカラー倍で閉じていることは明らかである。$x$ と $-x$ がともにこの集合に属するなら、$\body(x)$ と $-\body(x)$ はともに $\ge0$ なので、$x\in P_0\cap(-P_0)=\{0\}$ となる。
+\end{proof}
+
+\begin{remark}
+定理~\ref{thm:decomposition} は、反可換性が効いてくる場所を切り分ける。$K$ は $\n$ 全体にまで大きくできる（$P_0=\{0\}$ とすれば、$P=\{x:\body(x)>0\}\cup\{0\}$ はつねに $\R$-錐である）。一方、第~\ref{sec:grassmann} 節で見るように、$P_0$ は強く制限される。
+\end{remark}
+
+\begin{theorem}[双対数]\label{thm:dual}
+$A=\R[\varepsilon]/(\varepsilon^2)$ とする。$A$ の $\R$-錐は、ちょうど次の形の集合である。
+\[
+P=\{0\}\cup\{a(1+k\varepsilon):a>0,\ k\in I\}\cup P_0
+\]
+ここで $P_0\in\{\{0\},\ \R_{\ge0}\varepsilon,\ \R_{\le0}\varepsilon\}$ であり、$I\subseteq\R$ は
+\[
+\emptyset,\quad\{0\},\quad\R,\quad[c,\infty),\quad(c,\infty),\quad(-\infty,-c],\quad(-\infty,-c)\qquad(c\ge0)
+\]
+のいずれかである。ただし、$P_0=\R_{\ge0}\varepsilon$ のときは $I+\R_{\ge0}\subseteq I$、$P_0=\R_{\le0}\varepsilon$ のときは $I+\R_{\le0}\subseteq I$ を課す。このうち全順序はちょうど 2 つで、$I=\R$ かつ $P_0=\R_{\ge0}\varepsilon$ のものと、$I=\R$ かつ $P_0=\R_{\le0}\varepsilon$ のものである（$\varepsilon$ を正、あるいは負の無限小とする辞書式順序）。
+\end{theorem}
+
+\begin{proof}
+$\n=\R\varepsilon$ であり、$x\circ y=x+y$ である。$K$ を $I\subseteq\R$ と同一視する。定理~\ref{thm:decomposition} により、条件は次の通りである。$I$ は凸で $I+I\subseteq I$ を満たし、$P_0$ は直線 $\R\varepsilon$ 内の尖った凸錐であり、$z\in P_0$ について $(1+k\varepsilon)z=z$（自動的に成立）、そして $I+P_0\subseteq I$。$I+I\subseteq I$ を満たす空でない凸集合 $I$ が正の数 $x$ を含めば、すべての $nx$ を含むので上に有界でない。さらに負の数 $y$ も含めば、同様にすべての $ny$ を含むので下にも有界でなく、凸性から $I=\R$ となる。そうでなければ $I\subseteq[0,\infty)$ であり、$I$ は $\{0\}$ か区間 $[c,\infty)$、$(c,\infty)$（$c\ge0$）のいずれかである。これらはすべて $I+I\subseteq I$ を満たす。$I\subseteq(-\infty,0]$ の場合も同様である。全順序であるためには $I=\R$ かつ $P_0\ne\{0\}$ が必要である。
+\end{proof}
+
+\section{Grassmann 代数}\label{sec:grassmann}
+
+\subsection{上界}
+
+\begin{theorem}\label{thm:grassmann-upper}
+$P\subseteq\Lambda_n$ が \eqref{eq:cone} を満たすとする。このとき、$P\cap\m$ の $N(n)=\lceil n/2\rceil+1$ 個の元の積はすべて $0$ である。
+\end{theorem}
+
+\begin{proof}
+定理~\ref{thm:positiveNH} を $L=\m$ に適用し、補題~\ref{lem:nilindex} を用いればよい。別証明として、命題~\ref{prop:symmetrization} を $r=N(n)$ で用いると、$e_i\in\m^2$、$o_i\in\m$ なので $\sum_\sigma z_{\sigma(1)}\cdots z_{\sigma(r)}\in\m^{2r}+\m^{2r-1}=0$ が直接わかる。各項は $P$ に属するので、補題~\ref{lem:sum-zero} よりすべての項が $0$ である。
+\end{proof}
+
+\begin{corollary}\label{cor:rank-upper}
+$z_1,\dots,z_r\in P\cap\m$ の 1 次部分 $\ell_1,\dots,\ell_r$ が線形独立ならば、$r\le\lceil n/2\rceil$ である。
+\end{corollary}
+\begin{proof}
+$z_1\cdots z_r$ の $\Lambda^r$ 成分は $\ell_1\wedge\dots\wedge\ell_r\ne0$ なので、$z_1\cdots z_r\ne0$ である。定理~\ref{thm:grassmann-upper} より $r<N(n)$ となる。
+\end{proof}
+
+\begin{corollary}\label{cor:total}
+$\Lambda_n$ が乗法と両立する全順序（すなわち $P\cup(-P)=\Lambda_n$ を満たす正錐）をもつのは、$n\le1$ のとき、かつそのときに限る。
+\end{corollary}
+\begin{proof}
+$n=1$ については定理~\ref{thm:dual} を見よ。$P$ が全順序なら、$\epsilon_i\theta_i\in P$ となる符号 $\epsilon_i$ を選べる。これら $n$ 個の元の 1 次部分は独立なので $n\le\lceil n/2\rceil$ であり、$n\le1$ となる。
+\end{proof}
+
+\begin{corollary}\label{cor:Lambda2}
+$n=2$ のとき、$\R$-錐 $P\subseteq\Lambda_2$ の $P_0=P\cap\m$ として現れるものは、元の 1 次部分がすべて共通の直線 $\ell\subseteq V$ 上にある尖った凸錐 $C\subseteq\m$ にちょうど一致する。同値な言い方をすると、ある直線 $\ell$ について $C\subseteq\ell\oplus\R\theta_1\theta_2$ となるものである。
+\end{corollary}
+\begin{proof}
+$N(2)=2$ なので $P_0P_0=0$ である。$x_1,y_1\in V$ として $x=x_1+a\theta_1\theta_2$、$y=y_1+b\theta_1\theta_2$ とすると $xy=x_1\wedge y_1$ なので、$P_0P_0=0$ はすべての 1 次部分が互いに比例することと同値である。逆に、そのような $C$ は $CC=0$ を満たし、$(K,P_0)=(\emptyset,C)$ は \eqref{eq:compat} を満たす。
+\end{proof}
+
+\subsection{最良性}
+
+次の例は、補題~\ref{lem:anticommuting} から素朴に引き出される結論「正にできる無限小方向は高々 1 つ」が誤りであることを示す。
+
+\begin{example}\label{ex:basic}
+$\Lambda_3$ で $z=\theta_1-\theta_1\theta_3$、$w=\theta_2$ とおくと、
+\[
+zw=\theta_1\theta_2+\theta_1\theta_2\theta_3,\qquad wz=-\theta_1\theta_2+\theta_1\theta_2\theta_3
+\]
+となる。$\theta_1,\theta_2,\theta_1\theta_2\theta_3$ の係数の和をとる線形汎関数は、$z,w,zw,wz$ のいずれにおいても値 $1$ をとる。したがって、この 4 元が張る凸錐は尖っている。$z$ と $w$ の他の積（たとえば $z^2=w^2=0$）はすべて $0$ なので、この錐は乗法で閉じている。
+\end{example}
+
+一般の構成では、$r-1$ 個の補助生成元を使って $r$ 個の独立な方向を「傾ける」。
+
+\begin{theorem}\label{thm:construction}
+$r\ge1$ とし、$\Lambda_{2r-1}$ の生成元を $\theta_1,\dots,\theta_r,\eta_1,\dots,\eta_{r-1}$ とする。
+\[
+z_1=\theta_1,\qquad z_k=\theta_k(1+\eta_{k-1})\quad(2\le k\le r)
+\]
+とおき、すべての積 $z_{i_1}\cdots z_{i_s}$（$s\ge1$）が張る凸錐を $C$ とする。このとき $C$ は加法・乗法・非負スカラー倍で閉じており、$C\cap(-C)=\{0\}$ を満たす。さらに $z_1\cdots z_r\ne0$ であり、$z_k$ の 1 次部分は線形独立である。
+\end{theorem}
+
+\begin{proof}
+$\eta_j$ で生成される部分代数を $\Lambda(\eta)$、その偶奇自己同型を $\alpha$（偶元・奇元上でそれぞれ $\pm1$）とする。超可換性から、$u\in\Lambda(\eta)$ について $\theta_iu=\alpha(u)\theta_i$、同値な形で $u\theta_i=\theta_i\alpha(u)$ が成り立つ。$u_1=1$、$u_k=1+\eta_{k-1}$ とおく。$z_{i_1}\cdots z_{i_s}=\theta_{i_1}u_{i_1}\cdots\theta_{i_s}u_{i_s}$ において $\theta$ をすべて左へ移すと、
+\begin{equation}\label{eq:word}
+z_{i_1}\cdots z_{i_s}=\theta_{i_1}\cdots\theta_{i_s}\cdot F,\qquad F=\prod_{p=1}^{s}\alpha^{\,s-p}(u_{i_p})=\prod_{\substack{1\le p\le s\\ i_p\ne1}}\bigl(1+(-1)^{s-p}\eta_{i_p-1}\bigr)
+\end{equation}
+を得る（積は $p$ の昇順）。添字が重複すれば語は $0$ である。そうでないとき、$S=\{i_1,\dots,i_s\}$ とし、$S$ の並び方 $(i_1,\dots,i_s)$ を $\sigma$ とする。すると $\theta_{i_1}\cdots\theta_{i_s}=\sgn(\sigma)\theta_S$ である。また $S'=\{i-1:i\in S,\ i\ge2\}$ とおく。この語の単項式はすべて $\theta_S\Lambda(\eta)$ に属する。\eqref{eq:word} の $\eta_{i_p-1}$ はすべて相異なるので、単項式 $\theta_S\eta_{S'}$ の係数は
+\[
+\sgn(\sigma)\cdot\sgn(\tau)\cdot\prod_{p:\ i_p\ne1}(-1)^{s-p}
+\]
+である。ここで $\tau$ は $\sigma$ が $S\setminus\{1\}$ 上に誘導する並び方である。この数 $\epsilon_S$ は $S$ のみに依存する。実際、
+\begin{itemize}[leftmargin=2em]
+\item $1\notin S$ なら $\tau=\sigma$ であり、$\epsilon_S=\prod_{p=1}^s(-1)^{s-p}=(-1)^{s(s-1)/2}$ である。
+\item $1\in S$ が位置 $q$ にあるなら、最小元を先頭へ移すことで $\sgn(\sigma)=(-1)^{q-1}\sgn(\tau)$ となる。よって $\epsilon_S=(-1)^{q-1}\cdot(-1)^{s(s-1)/2-(s-q)}=(-1)^{s(s-1)/2+s+1}$ である。
+\end{itemize}
+$\Lambda_{2r-1}$ 上の線形汎関数 $f$ を
+\[
+f(x)=\sum_{\emptyset\ne S\subseteq\{1,\dots,r\}}\epsilon_S\cdot\bigl[x\text{ における }\theta_S\eta_{S'}\text{ の係数}\bigr]
+\]
+で定める。$0$ でない語はひとつのセクター $\theta_S\Lambda(\eta)$ に収まるので、$0$ でない各語 $w$ について $f(w)=\epsilon_S^2=1$ である。$x\in C\cap(-C)$ とし、$0$ でない語 $w$ にわたる有限和として $x=\sum\lambda_ww$（$\lambda_w\ge0$）と書く。すると $f(x)=\sum\lambda_w\ge0$ であり、$-x\in C$ でもあるので同じ議論から $f(-x)\ge0$ である。よって $\sum\lambda_w=0$ となり、すべての $\lambda_w=0$、すなわち $x=0$ である。語どうしの積は語なので、$C$ は乗法で閉じている。最後に、$z_1\cdots z_r$ の $\Lambda^r$ 成分は $\theta_1\cdots\theta_r\ne0$ であり、$z_k$ の 1 次部分は $\theta_k$ である。
+\end{proof}
+
+\begin{corollary}\label{cor:rho}
+すべての $n\ge1$ について $\rho(n)=\lceil n/2\rceil$ である。さらに、正錐 $P\subseteq\Lambda_n$ 全体にわたる最大値について
+\[
+\max_P\ \min\{k:\ (P\cap\m)^k=0\}=\lceil n/2\rceil+1
+\]
+が成り立ち、この最大値は $1$ を含む $\R$-錐で達成される。
+\end{corollary}
+\begin{proof}
+上界は定理~\ref{thm:grassmann-upper} と系~\ref{cor:rank-upper} である。実際、$\operatorname{span}(P\cap\m)$ の $\m/\m^2$ における像の次元を $d$ とすると、この像は $P\cap\m$ の元の像で張られるので、1 次部分が線形独立な $z_1,\dots,z_d\in P\cap\m$ を選べ、$d\le\lceil n/2\rceil$ となる。下界のため $r=\lceil n/2\rceil$ とおくと $2r-1\le n$ であり、$\Lambda_{2r-1}\subseteq\Lambda_n$ は部分代数である。定理~\ref{thm:construction} の錐 $C$ を $P=\R_{\ge0}1+C$ に広げると、これは $\Lambda_n$ の $\R$-錐であり（$C$ 上で $\body$ が消えるので尖っている）、$P\cap\m=C\supseteq\{z_1,\dots,z_r\}$、$z_1\cdots z_r\ne0$、1 次部分は独立である。
+\end{proof}
+
+\begin{remark}[解釈]
+$\m\subseteq\Lambda_n$ の冪零指数は $n+1$ だが、nil 指数（単独の元のベキに対する上界）は $\lceil n/2\rceil+1$ である。系~\ref{cor:rho} によれば、正の無限小はちょうど nil 指数を実現する。つまり積に関して、正の無限小はあたかも可換であるかのように振る舞う。序論の言葉でいえば、\textbf{順序は c 数部分に宿る}。body は単調であり（定理~\ref{thm:body}）、反可換な部分が正値性を担えるのは方向のおよそ半分だけで、その代償として残りの半分を補助的な「傾け」方向として使うことになる。
+\end{remark}
+
+\section{Clifford 代数}\label{sec:clifford}
+
+$\Cl_{p,q}$ を、$e_1,\dots,e_{p+q}$ で生成され、$i\ne j$ について $e_ie_j+e_je_i=0$、$i\le p$ について $e_i^2=1$、$i>p$ について $e_i^2=-1$ を満たす実 Clifford 代数とする。$\R_{\ge0}1$ に含まれない $\R$-錐を\textbf{非自明}と呼ぶ。
+
+\begin{lemma}\label{lem:CH}
+$\C$ や $\HH$ の $\R$-錐はすべて $\R_{\ge0}1$ に含まれる。
+\end{lemma}
+\begin{proof}
+$P\subseteq\C$ を $\R$-錐とし、$0\ne z\in P$ を $z=|z|e^{i\varphi}$（$\varphi\in[0,2\pi)$）と書く。$z^k\in P$ であり $P$ は正のスカラー倍で閉じているので、すべての $k\ge1$ について $e^{ik\varphi}\in P$ である。$P$ は尖っているので $P\ne\C$ である。したがって $P$ の閉包は $\R^2$ の真の閉凸錐であり（凸集合では閉包の内部は元の集合の内部に等しい \cite[Thm.~6.3]{Rockafellar}。よって閉包が $\R^2$ なら $P$ は内部 $\R^2$ を含んでしまう）、ある $0$ でない実線形写像 $g\colon\C\to\R$ について $P\subseteq\{g\ge0\}$ となる。$\varphi/2\pi$ が無理数なら、方向 $e^{ik\varphi}$ は単位円上で稠密なので開集合 $\{g<0\}$ と交わり、矛盾する。$\varphi=2\pi a/b$（既約、$b\ge2$）なら、$\sum_{k=1}^{b}e^{ik\varphi}=0$ は $P$ の $0$ でない元の和なので、補題~\ref{lem:sum-zero} に反する。よって $\varphi=0$ であり、$z\in\R_{>0}$ である。$\HH$ については、各 $z\in\HH$ は、純虚な単位四元数 $v$（$z$ の虚部に比例するもの、$z\in\R$ なら任意）を用いた部分代数 $\R+\R v\cong\C$ に含まれる。この同型は単位元を保つので $\R1$ を $\R1$ に写し、$P\cap(\R+\R v)$ はそこでの $\R$-錐である。$\C$ の場合から $z\in\R_{\ge0}1$ となる。
+\end{proof}
+
+\begin{theorem}\label{thm:clifford}
+$p+q\ge1$ とする。$\Cl_{p,q}$ が非自明な $\R$-錐をもつのは、$(p,q)\notin\{(0,1),(0,2)\}$ のとき、かつそのときに限る。また、$\Cl_{p,q}$ のどの $\R$-錐においても、$\pm e_i,\pm e_j$（$i\ne j$）のうち正になるのは高々 1 つである。
+\end{theorem}
+\begin{proof}
+実 Clifford 代数の構造論 \cite{LawsonMichelsohn,Porteous} により、$\Cl_{p,q}$ は $D\in\{\R,\C,\HH\}$ として $M_k(D)$ または $M_k(D)\oplus M_k(D)$ と同型である。$k\ge2$ の $M_k(D)$ では、成分が非負の実行列全体が非自明な $\R$-錐をなす（冪等元 $E_{11}$ を含む）。$B\oplus B$ では $\R_{\ge0}(1,0)+\R_{\ge0}(0,1)$ が非自明な $\R$-錐である。したがって、$\Cl_{p,q}$ が可除代数 $D$ でない限り非自明な $\R$-錐が存在する。$p+q\ge3$ なら $\dim\Cl_{p,q}=2^{p+q}\ge8>4\ge\dim D$ なので可除代数ではない。$p+q\le2$ では、$\Cl_{1,0}\cong\R\oplus\R$ と $\Cl_{2,0}\cong\Cl_{1,1}\cong M_2(\R)$ は可除代数でなく、可除代数になるのは $\Cl_{0,1}\cong\C$ と $\Cl_{0,2}\cong\HH$ だけである。補題~\ref{lem:CH} により、$\C$ と $\HH$ は非自明な $\R$-錐をもたない。最後の主張は、$e_ie_j$ が可逆であることと補題~\ref{lem:anticommuting} から従う。
+\end{proof}
+
+\begin{remark}\label{rem:DMS}
+$\C$ については、補題~\ref{lem:CH} は DeMarr--Steger \cite{DeMarrSteger} の古典的結果と部分的に重なる。彼らは各元が 2 つの正元の差で書けること（directed）も仮定するが、本論文はこれを仮定せず、$\HH$ とすべての Clifford 代数も扱う。$\R$ 倍に関する閉性は本質的である。$\Q_{\ge0}P\subseteq P$ と \eqref{eq:cone} のみを要求するなら、$\C$ は非自明な directed 順序や束順序さえもつ \cite{BaoZhang,He}。
+\end{remark}
+
+\section{未解決問題}\label{sec:open}
+
+\begin{problem}
+$n\ge2$ について、$\Lambda_n$ の単冪群 $(1+\m,\cdot)$ の凸部分半群 $K$ を分類せよ（$n=1$ は定理~\ref{thm:dual}）。与えられた $P_0$ に対して、\eqref{eq:compat} のもとで極大なものはどれか。
+\end{problem}
+
+\begin{problem}
+$P\subseteq\Lambda_n$ について $\delta(n)=\max_P\dim\operatorname{span}(P\cap\m)$ を決定せよ。系~\ref{cor:rho} から $\delta(n)\le2^n-1-\lfloor n/2\rfloor$ が得られる。より一般に、$\Lambda_n$ の極大な正錐を自己同型を除いて記述せよ。
+\end{problem}
+
+\begin{problem}
+定理 B を、偶の冪零元をもつ超可換局所代数 $A$（たとえば $\Lambda_n\otimes\R[x]/(x^k)$）へ拡張せよ。定理~\ref{thm:positiveNH} は、極大イデアルの nil 指数を $N$ として適用できる。この値は、1 次部分が独立な正の元によって達成されるか。生成元が無限個の場合に一様な上界は存在しないが、任意の有限部分代数の正の元は定理 B に従う。
+\end{problem}
+
+\begin{problem}
+定理~\ref{thm:construction} の「傾け」構成を超幾何学と関係づけよ。超多様体の点の関手による記述は Grassmann 代数上での値を用いるので、$\Lambda_n$ 上のどの順序が $n$ について関手的であるかを問うのは自然である。
+\end{problem}
+
+\subsection*{謝辞と AI の利用について}
+本研究では、AI アシスタント Claude（Anthropic 社）を全面的に利用した。AI は、議論と証明の探索・構成、証明の逐行検証、先行文献の調査と参考文献の確認、原稿の執筆・改訂・翻訳（本日本語版を含む）、付録~\ref{app:computer} の計算機による検証、付録~\ref{app:lean} の Lean による形式化に用いた。著者はすべての内容を読んで確認しており、誤りを含め本論文の内容について全責任を負う。Lean による形式化は、形式的な主張の正しさを前提として、著者と AI のどちらも信頼する必要のない、主要な証明の検証を与える。
+
+\appendix
+\section{計算機による検証}\label{app:computer}
+
+以上の結果はすべて本文中で証明している。さらに主要な結果は Lean で形式化してある（付録~\ref{app:lean}）。これとは別の独立な確認として、$\Lambda_n$ の厳密な有理数演算を実装し、次の 3 点を検証した。(i) 命題~\ref{prop:symmetrization} の対称化恒等式を、$n\le7$、$r\le4$ のランダムな元で確かめた。(ii) 定理~\ref{thm:construction} の錐が $r=2,3,4$（$n=3,5,7$）で尖っていることを確かめた。有限生成錐が尖っているかどうかは Gordan の二者択一（ある線形汎関数がすべての生成元で正になることと同値）で判定し、得られた有理数の汎関数を厳密に検算した。(iii) $\Lambda_6$ で 1 次部分が独立な 4 個の正の元を約 $2\times10^4$ 回ランダムに探索し、1 つも見つからなかった。これは系~\ref{cor:rank-upper} と整合する。
+
+\section{Lean による形式化}\label{app:lean}
+
+第~\ref{sec:prelim}--\ref{sec:clifford} 節の結果（すべての補題・命題・定理・系）と、注意~\ref{rem:NH} (2)(3)、注意~4.3、例~\ref{ex:basic}、第~\ref{sec:open} 節で述べた $\delta(n)$ の上界は、証明支援系 Lean~4 と数学ライブラリ Mathlib（Lean・Mathlib とも v4.36.0）で形式化してある。形式化には \texttt{sorry} が含まれず、主要な定理は Lean の標準公理 \texttt{propext}、\texttt{Classical.choice}、\texttt{Quot.sound} だけに依存する。いくつかの箇所では、形式的な証明はより一般的であるか、別の道筋をとる。定理~\ref{thm:positiveNH} は、包除原理の形の分極公式を用いて、任意の環と加法で閉じた部分集合 $L$ について証明した。定理~\ref{thm:body} は、body 写像の核の元がすべて冪零であることだけを使う。命題~\ref{prop:symmetrization} は分極公式と二項公式から導いた。定理~\ref{thm:construction} では係数 $\epsilon_S$ が $0$ でないことだけを示し、その値は計算していない。定理~\ref{thm:clifford} の前半は、実 Clifford 代数の分類定理を使わず、$u^2=1$ を満たす奇の元 $u$ から作る冪等元 $(1+u)/2$ を用いて証明した。形式化していないのは、注意~\ref{rem:NH} (2) で引用した Kuzmin と Razmyslov の評価、注意~\ref{rem:DMS}、注意~5.8 の解釈である。ソースコードと、各 Lean ファイルと論文の対応表は
+\url{https://github.com/sig328k/positive-cones-grassmann}
+で公開している。
+
+\begin{thebibliography}{99}
+
+\bibitem{AlpayPS}
+D.~Alpay, I.~L.~Paiva, D.~C.~Struppa,
+\emph{Positivity, rational Schur functions, Blaschke factors, and other related results in the Grassmann algebra},
+Integral Equations Operator Theory \textbf{91} (2019), Paper No.~8, doi:10.1007/s00020-019-2506-6, arXiv:1810.02843.
+
+\bibitem{BirkhoffPierce}
+G.~Birkhoff, R.~S.~Pierce,
+\emph{Lattice-ordered rings},
+An.\ Acad.\ Brasil.\ Ci\^enc.\ \textbf{28} (1956), 41--69.
+
+\bibitem{Deligne}
+P.~Deligne,
+\emph{Cat\'egories tensorielles},
+Mosc.\ Math.\ J.\ \textbf{2} (2002), 227--248.
+
+\bibitem{Fuchs}
+L.~Fuchs,
+\emph{Partially Ordered Algebraic Systems},
+Pergamon Press, Oxford, 1963.
+
+\bibitem{Higman}
+G.~Higman,
+\emph{On a conjecture of Nagata},
+Proc.\ Cambridge Philos.\ Soc.\ \textbf{52} (1956), 1--4.
+
+\bibitem{Kuzmin}
+E.~N.~Kuzmin,
+\emph{On the Nagata--Higman theorem},
+in: Mathematical Structures, Computational Mathematics, Mathematical Modeling, Sofia, 1975, 101--107 (in Russian).
+
+\bibitem{Lavric}
+B.~Lavrič,
+\emph{The nil radical of an Archimedean partially ordered ring with positive squares},
+Comment.\ Math.\ Univ.\ Carolin.\ \textbf{35} (1994), 231--238.
+
+\bibitem{LawsonMichelsohn}
+H.~B.~Lawson, M.-L.~Michelsohn,
+\emph{Spin Geometry},
+Princeton University Press, 1989.
+
+\bibitem{Nagata}
+M.~Nagata,
+\emph{On the nilpotency of nil-algebras},
+J.\ Math.\ Soc.\ Japan \textbf{4} (1952), 296--301.
+
+\bibitem{Rockafellar}
+R.~T.~Rockafellar,
+\emph{Convex Analysis},
+Princeton University Press, 1970.
+
+\bibitem{Porteous}
+I.~R.~Porteous,
+\emph{Clifford Algebras and the Classical Groups},
+Cambridge University Press, 1995.
+
+\bibitem{Razmyslov}
+Yu.~P.~Razmyslov,
+\emph{Trace identities of full matrix algebras over a field of characteristic zero},
+Izv.\ Akad.\ Nauk SSSR Ser.\ Mat.\ \textbf{38} (1974), 723--756; English transl.\ Math.\ USSR-Izv.\ \textbf{8} (1974), 727--760.
+
+\bibitem{DeMarrSteger}
+R.~DeMarr, A.~Steger,
+\emph{On elements with negative squares},
+Proc.\ Amer.\ Math.\ Soc.\ \textbf{31} (1972), no.~1, 57--60.
+
+\bibitem{BaoZhang}
+H.~Bao, Y.~Zhang,
+\emph{A lattice order on the complex field},
+arXiv:2610.38300 (2026).
+
+\bibitem{He}
+Z.~He,
+\emph{The existence of the compatible lattice order on the complex field $\C$},
+arXiv:2610.37155 (2026).
+
+\bibitem{Goel}
+D.~Goel,
+\emph{Improving Razmyslov's (1974) bound: the Nagata--Higman index is at most $n^2-2$ for $n\ge3$},
+arXiv:2611.26641 (2026).
+
+\end{thebibliography}
+\end{document}

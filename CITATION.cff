@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Positive cones on Grassmann algebras: a positive Nagata–Higman theorem and the rank of positive infinitesimals"
+type: software
+authors:
+  - family-names: "Mitsuya"
+    given-names: "Kiyomasa"
+    orcid: "https://orcid.org/0009-0006-8408-250X"
+version: "1.0.0"
+date-released: "2026-12-XX"
+license: Apache-2.0
+keywords:
+  - partially ordered ring
+  - positive cone
+  - Grassmann algebra
+  - Nagata–Higman theorem
+  - Lean 4
+  - Mathlib
+repository-code: "https://github.com/sig328k/positive-cones-grassmann"
+# doi: "10.5281/zenodo.XXXXXXX"   # filled in after the Zenodo release

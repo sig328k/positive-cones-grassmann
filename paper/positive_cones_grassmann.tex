@@ -1,0 +1,457 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremC}{Theorem C}
+\newtheorem*{theoremD}{Theorem D}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\m}{\mathfrak{m}}
+\newcommand{\n}{\mathfrak{n}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Cl}{\mathrm{Cl}}
+\newcommand{\body}{\operatorname{b}}
+
+\title[Positive cones on Grassmann algebras]{Positive cones on Grassmann algebras:\\ a positive Nagata--Higman theorem and the rank of positive infinitesimals}
+\author{Kiyomasa Mitsuya}
+\urladdr{https://orcid.org/0009-0006-8408-250X}
+\date{December 2026}
+
+\begin{document}
+\begin{abstract}
+We study partial orders compatible with addition and multiplication on finite-dimensional real algebras built from anticommuting quantities, chiefly the Grassmann algebras $\Lambda_n$. First we prove a general \emph{positive Nagata--Higman theorem}: if every element of a linear subspace $L$ of an associative algebra over a field of characteristic zero satisfies $x^N=0$, then for every positive cone $P$ any product of $N$ elements of $P\cap L$ vanishes. For general nil algebras the nilpotency index can be of order $N^2$, so positivity collapses the Nagata--Higman bound to its trivial lower value. Applied to $\Lambda_n$, this shows that products of $\lceil n/2\rceil+1$ positive nilpotent elements always vanish, whereas the maximal ideal itself has nilpotency index $n+1$. An explicit construction shows that the bound is sharp even under the requirement that the factors have linearly independent linear parts; consequently the maximal number of linearly independent infinitesimal directions that can simultaneously be made positive is exactly $\lceil n/2\rceil$. We also show that every compatible $\R$-linear order (that is, every $\R$-cone) on a local algebra $\R\oplus\n$ with $\n$ nilpotent has non-negative body, reduce the classification of compatible orders to two pieces of data (a convex subsemigroup of the unipotent group $1+\n$ and a positive cone inside $\n$), classify all compatible orders on the dual numbers, and determine exactly which real Clifford algebras $\Cl_{p,q}$ admit a non-trivial compatible order.
+\end{abstract}
+
+\subjclass[2020]{06F25 (primary); 15A75, 16N40, 16R10, 15A66, 17A70}
+\keywords{partially ordered ring, positive cone, Grassmann algebra, exterior algebra, nilpotency index, Nagata--Higman theorem, Clifford algebra, supercommutative algebra}
+
+\maketitle
+
+\section{Introduction}
+
+Ordinary physical magnitudes---lengths, counts, probabilities, the components of a metric---are real numbers, and one of the basic things we do with them is to compare them. In supersymmetric field theory and supergeometry one also works with anticommuting quantities (``$a$-numbers'' or Grassmann numbers) alongside commuting ones (``$c$-numbers''); in the physics literature a supernumber is split as body $+$ soul, and inequalities are imposed only on the body. The purpose of this paper is to make precise, and to prove, the extent to which anticommuting quantities can carry an order at all.
+
+The natural algebraic framework is that of partially ordered rings \cite{BirkhoffPierce,Fuchs}: a \emph{positive cone} in a ring $A$ is a subset $P$ with
+\begin{equation}\label{eq:cone}
+P+P\subseteq P,\qquad PP\subseteq P,\qquad P\cap(-P)=\{0\},
+\end{equation}
+and $x\le y\iff y-x\in P$ is then a partial order compatible with addition and with multiplication by non-negative elements. Every such order arises in this way. For a real algebra we usually also ask that $\R_{\ge0}P\subseteq P$; we then call $P$ an \emph{$\R$-cone}. The order is \emph{total} if $P\cup(-P)=A$.
+
+A first, elementary observation (Lemma~\ref{lem:anticommuting}) is that if $x,y\in P$ anticommute then $xy=0$; in particular two of the generators $\pm\theta_i,\pm\theta_j$ of a Grassmann algebra can never be positive simultaneously. This suggests that anticommutativity is incompatible with order. The true picture is more subtle: by perturbing generators with higher-order terms one \emph{can} make several independent infinitesimal directions positive at once (Example~\ref{ex:basic}), and the question becomes quantitative. Our answer rests on a general principle that we have not found in the literature.
+
+\begin{theoremA}[Positive Nagata--Higman theorem; Theorem~\ref{thm:positiveNH}]
+Let $A$ be an associative algebra over a field $F$ of characteristic $0$, let $L\subseteq A$ be an $F$-linear subspace such that $x^N=0$ for all $x\in L$, and let $P\subseteq A$ satisfy \eqref{eq:cone}. Then $x_1x_2\cdots x_N=0$ for all $x_1,\dots,x_N\in P\cap L$.
+\end{theoremA}
+
+By the Dubnov--Ivanov--Nagata--Higman theorem \cite{Nagata,Higman}, an algebra satisfying $x^N=0$ identically is nilpotent; the optimal nilpotency index $d(N)$ satisfies $N(N+1)/2\le d(N)\le N^2$ by results of Kuzmin \cite{Kuzmin} and Razmyslov \cite{Razmyslov}. Theorem~A says that for products of \emph{positive} elements the index drops all the way to $N$, the smallest value it could possibly take. The proof is a two-line combination of polarization and pointedness, but its consequences for Grassmann algebras are sharp.
+
+Let $\Lambda_n$ be the real Grassmann algebra on generators $\theta_1,\dots,\theta_n$ and $\m=\bigoplus_{k\ge1}\Lambda^k$ its maximal ideal. Every element of $\m$ satisfies $x^{\lceil n/2\rceil+1}=0$ (Lemma~\ref{lem:nilindex}), while $\m^{n}\ne0$.
+
+\begin{theoremB}[Theorems~\ref{thm:grassmann-upper}, \ref{thm:construction}, Corollary~\ref{cor:rho}]
+Let $n\ge1$ and $N(n)=\lceil n/2\rceil+1$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every positive cone $P\subseteq\Lambda_n$, every product of $N(n)$ elements of $P\cap\m$ is zero.
+\item There is an $\R$-cone $P\subseteq\Lambda_n$ containing elements $z_1,\dots,z_{N(n)-1}\in P\cap\m$ whose linear parts are linearly independent; in particular $z_1\cdots z_{N(n)-1}\ne0$.
+\item Consequently the \emph{positive rank}
+\[
+\rho(n)=\max_{P}\ \dim\bigl(\text{image of }\operatorname{span}(P\cap\m)\text{ in }\m/\m^2\bigr)
+\]
+equals $\lceil n/2\rceil$, and $\Lambda_n$ admits a total order compatible with multiplication if and only if $n\le1$.
+\end{enumerate}
+\end{theoremB}
+
+Thus positive infinitesimals behave as though they commuted: the nilpotency index of the multiplicative semigroup $P\cap\m$ is at most the \emph{nil index} of $\m$ (the bound for single elements), roughly half of the nilpotency index of $\m$ itself, and this is attained.
+
+The remaining results concern the commuting part. For a local algebra $A=\R1\oplus\n$ with $\n$ nilpotent, write $\body(x)$ for the real component (the \emph{body}).
+
+\begin{theoremC}[Theorems~\ref{thm:body}, \ref{thm:decomposition}, \ref{thm:dual}]
+Let $A=\R1\oplus\n$ be a finite-dimensional real algebra with $\n$ a nilpotent ideal, and $P$ an $\R$-cone. Then $\body(x)\ge0$ for all $x\in P$; that is, the body map $A\to\R$ is monotone for every compatible partial order. The $\R$-cones of $A$ correspond bijectively to pairs $(K,P_0)$, where $K\subseteq\n$ is a convex subsemigroup of the unipotent group $(1+\n,\cdot)$, transported to $\n$ via $x\mapsto1+x$ (so that the group law becomes $x\circ y=x+y+xy$), and $P_0\subseteq\n$ is an $\R$-cone, subject to the compatibility conditions \eqref{eq:compat}. For the dual numbers $\R[\varepsilon]/(\varepsilon^2)$ all $\R$-cones are listed explicitly.
+\end{theoremC}
+
+\begin{theoremD}[Theorem~\ref{thm:clifford}]
+Let $p+q\ge1$. The real Clifford algebra $\Cl_{p,q}$ admits an $\R$-cone not contained in $\R_{\ge0}1$ if and only if $(p,q)\notin\{(0,1),(0,2)\}$, that is, unless $\Cl_{p,q}\cong\C$ or $\HH$.
+\end{theoremD}
+
+\subsection*{Relation to the literature}
+Partially ordered rings and their positive cones are classical \cite{BirkhoffPierce,Fuchs}. Nilpotent elements in partially ordered rings have been studied mainly under Archimedean or lattice-ordered hypotheses; for instance, Lavri\v{c} \cite{Lavric} shows that in an Archimedean partially ordered ring with positive squares the nil radical is nilpotent of exponent at most $3$ (in the $2$-torsion-free case). DeMarr and Steger \cite{DeMarrSteger} showed that a finite-dimensional real algebra with a central element $i$, $i^2=-1$, admits no directed partial order compatible with the algebra structure; Lemma~\ref{lem:CH} below removes the directedness assumption and also covers $\HH$. The cones considered here are typically non-Archimedean (they contain infinitesimals) and no positivity of squares is assumed. A different notion of positivity for supernumbers, $z\succeq0$ iff $z=ww^\dagger$ for an involution $\dagger$, is studied by Alpay, Paiva and Struppa \cite{AlpayPS}, who show in particular that a real supernumber is superpositive iff its body is positive; that order is defined through an involution rather than through multiplicative closure, and it is not the subject of this paper. Structural reasons for the ubiquity of the $\Z/2$ sign rule are given by Deligne's theorem on tensor categories \cite{Deligne}. To the best of our knowledge, Theorems~A and~B and the rank formula $\rho(n)=\lceil n/2\rceil$ are new.
+
+\subsection*{Organization}
+Section~\ref{sec:prelim} fixes conventions. Section~\ref{sec:NH} proves Theorem~A. Section~\ref{sec:local} treats local algebras (Theorem~C). Section~\ref{sec:grassmann} proves Theorem~B. Section~\ref{sec:clifford} treats Clifford algebras. Section~\ref{sec:open} lists open problems. Appendix~\ref{app:computer} describes independent computer checks, and Appendix~\ref{app:lean} describes a complete formalization of the main results in the proof assistant Lean.
+
+\section{Preliminaries}\label{sec:prelim}
+
+All algebras are associative and finite-dimensional unless stated otherwise. For a positive cone $P$ we only use the axioms \eqref{eq:cone}. We do not require $1\in P$.
+
+\begin{lemma}\label{lem:sum-zero}
+Let $P$ satisfy \eqref{eq:cone}. If $p_1,\dots,p_k\in P$ and $p_1+\dots+p_k=0$, then $p_1=\dots=p_k=0$.
+\end{lemma}
+\begin{proof}
+$p_1=-(p_2+\dots+p_k)\in P\cap(-P)=\{0\}$. Repeat.
+\end{proof}
+
+\begin{lemma}\label{lem:anticommuting}
+If $x,y\in P$ and $xy=-yx$, then $xy=yx=0$.
+\end{lemma}
+\begin{proof}
+$xy+yx=0$ with $xy,yx\in P$; apply Lemma~\ref{lem:sum-zero}.
+\end{proof}
+
+\subsection*{Grassmann algebras}
+$\Lambda_n=\Lambda(V)$, $V=\R^n$ with basis $\theta_1,\dots,\theta_n$, is graded by degree, $\Lambda_n=\bigoplus_{k=0}^n\Lambda^k$, and $\Z/2$-graded by parity: $\Lambda_{\bar0}=\bigoplus_{k\ \mathrm{even}}\Lambda^k$, $\Lambda_{\bar1}=\bigoplus_{k\ \mathrm{odd}}\Lambda^k$. It is supercommutative: even elements are central, odd elements anticommute with one another, and every odd element squares to zero. The maximal ideal is $\m=\bigoplus_{k\ge1}\Lambda^k$, so $\m^k=\bigoplus_{j\ge k}\Lambda^j$ and $\m^{n+1}=0\ne\m^n$. For $x\in\m$ we write $x=o+e$ with $o\in\Lambda_{\bar1}\subseteq\m$ and $e\in\Lambda_{\bar0}\cap\m\subseteq\m^2$; the \emph{linear part} of $x$ is its component in $\Lambda^1=V\cong\m/\m^2$. The body of $x\in\Lambda_n$ is its component $\body(x)\in\Lambda^0=\R$, and $\body\colon\Lambda_n\to\R$ is an algebra homomorphism. For $S=\{s_1<\dots<s_k\}\subseteq\{1,\dots,n\}$ put $\theta_S=\theta_{s_1}\cdots\theta_{s_k}$.
+
+\begin{lemma}\label{lem:nilindex}
+Let $N(n)=\lceil n/2\rceil+1$. Every $x\in\m\subseteq\Lambda_n$ satisfies $x^{N(n)}=0$, and there is $x\in\m$ with $x^{N(n)-1}\ne0$.
+\end{lemma}
+\begin{proof}
+Write $x=o+e$. Since $e$ is central and $o^2=0$, the binomial formula gives $x^k=e^k+k\,o\,e^{k-1}\in\m^{2k}+\m^{2k-1}=\m^{2k-1}$. This vanishes once $2k-1>n$, i.e.\ $k\ge N(n)$. For sharpness let $s=\lfloor n/2\rfloor$ and $e=\sum_{j=1}^{s}\theta_{2j-1}\theta_{2j}$, so $e^s=s!\,\theta_1\cdots\theta_{2s}\ne0$. If $n=2s$ take $x=e$. If $n=2s+1$ take $x=\theta_n+e$; then $x^{s+1}=e^{s+1}+(s+1)\theta_n e^s=(s+1)!\,\theta_n\theta_1\cdots\theta_{2s}\ne0$.
+\end{proof}
+
+\section{A positive Nagata--Higman theorem}\label{sec:NH}
+
+\begin{theorem}\label{thm:positiveNH}
+Let $A$ be an associative algebra (not necessarily unital or finite-dimensional) over a field $F$ of characteristic $0$. Let $L\subseteq A$ be an $F$-subspace with $x^N=0$ for all $x\in L$, and let $P\subseteq A$ satisfy \eqref{eq:cone}. Then for all $x_1,\dots,x_N\in P\cap L$ and every $\sigma\in S_N$,
+\[
+x_{\sigma(1)}x_{\sigma(2)}\cdots x_{\sigma(N)}=0.
+\]
+Consequently every product of at least $N$ elements of $P\cap L$ vanishes.
+\end{theorem}
+
+\begin{proof}
+For $t=(t_1,\dots,t_N)\in F^N$ we have $\sum_it_ix_i\in L$, hence
+\[
+0=\Bigl(\sum_{i=1}^Nt_ix_i\Bigr)^N=\sum_{\alpha}t^{\alpha}\,c_\alpha
+\]
+for all $t\in F^N$, where $c_\alpha\in A$ is the sum of all words whose letter multiplicities are given by $\alpha$. A polynomial map $F^N\to A$ over an infinite field that vanishes identically has all coefficients zero; for $\alpha=(1,\dots,1)$ this gives the polarized identity
+\[
+\sum_{\sigma\in S_N}x_{\sigma(1)}\cdots x_{\sigma(N)}=0 .
+\]
+Each summand is a product of elements of $P$, hence lies in $P$. By Lemma~\ref{lem:sum-zero} every summand is $0$. A product of more than $N$ factors contains a product of $N$ factors as a prefix.
+\end{proof}
+
+\begin{remark}\label{rem:NH}
+(1) Only the axioms \eqref{eq:cone} are used: no scalar closure, no unit and no Archimedean property.
+
+(2) The \emph{nilpotency index} of a nil algebra of bounded index $N$ in characteristic $0$ can be as large as $N(N+1)/2$ (Kuzmin \cite{Kuzmin}), and is at most $N^2$ (Razmyslov \cite{Razmyslov}; the bound $N^2-2$ for $N\ge3$ was recently announced in \cite{Goel}). Theorem~\ref{thm:positiveNH} says that on positive elements the index is at most $N$, which is optimal whenever $P\cap L$ contains some $x$ with $x^{N-1}\ne0$.
+
+(3) The same argument proves the following principle. If an algebra satisfies a multilinear identity $\sum_{\sigma}c_\sigma x_{\sigma(1)}\cdots x_{\sigma(m)}=0$ on $L$ with all $c_\sigma\in\Q_{\ge0}$, then $x_{\sigma(1)}\cdots x_{\sigma(m)}=0$ for $x_i\in P\cap L$ whenever $c_\sigma>0$. (Since $P$ need not be closed under rational scalars, first multiply by a common denominator $D$: then $Dc_\sigma\in\Z_{\ge0}$ and $Dc_\sigma\,w=w+\dots+w\in P$ for every product $w$ of elements of $P$; Lemma~\ref{lem:sum-zero} gives $Dc_\sigma x_{\sigma(1)}\cdots x_{\sigma(m)}=0$, and one divides by $Dc_\sigma$ using characteristic $0$.)
+\end{remark}
+
+For supercommutative algebras the polarized identity can be written down explicitly; this explains where the bound for Grassmann algebras comes from and gives a second proof of Theorem~\ref{thm:grassmann-upper} below.
+
+\begin{proposition}[Symmetrization identity]\label{prop:symmetrization}
+Let $A=A_{\bar0}\oplus A_{\bar1}$ be a supercommutative algebra over a field of characteristic $0$, and let $z_i=o_i+e_i$ with $o_i\in A_{\bar1}$ and $e_i\in A_{\bar0}$ for $i=1,\dots,r$. For $B\subseteq R=\{1,\dots,r\}$ put $e_B=\prod_{i\in B}e_i$. Then
+\[
+\sum_{\sigma\in S_r}z_{\sigma(1)}\cdots z_{\sigma(r)}=r!\Bigl(e_R+\sum_{i=1}^{r}o_i\,e_{R\setminus\{i\}}\Bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+Expand each word. Because the $e_i$ are central, choosing the odd summand at the positions occupied by a subset $C\subseteq R$ of letters contributes $e_{R\setminus C}$ times the product of the $o_c$, $c\in C$, in the order induced by $\sigma$. Since odd elements anticommute, that product equals $\sgn(\sigma|_C)\,o_C$, where $o_C$ is the product in increasing order and $\sigma|_C\in S_{|C|}$ is the induced ordering of $C$. Hence
+\[
+\sum_{\sigma}z_{\sigma(1)}\cdots z_{\sigma(r)}=\sum_{C\subseteq R}\Bigl(\sum_{\sigma\in S_r}\sgn(\sigma|_C)\Bigr)o_C\,e_{R\setminus C}.
+\]
+If $\sigma$ is uniform on $S_r$, then $\sigma|_C$ is uniform on $S_{|C|}$, so the inner sum is $0$ for $|C|\ge2$ and $r!$ for $|C|\le1$.
+\end{proof}
+
+\section{Local algebras}\label{sec:local}
+
+In this section $A=\R1\oplus\n$ is a finite-dimensional real algebra in which $\n$ is a nilpotent two-sided ideal; $\body\colon A\to\R$ denotes the projection, which is an algebra homomorphism. Cones are $\R$-cones.
+
+\begin{theorem}\label{thm:body}
+If $P$ is an $\R$-cone in $A$, then $\body(x)\ge0$ for every $x\in P$. Equivalently, $x\le y$ implies $\body(x)\le\body(y)$ for every compatible partial order on $A$ with $\R_{\ge0}P\subseteq P$.
+\end{theorem}
+
+\begin{proof}
+Suppose $a\in P$ with $\body(a)=-\alpha<0$. Write $a=-\alpha t$ with $t=1-u$, $u\in\n$, and let $m\ge0$ be maximal with $u^m\ne0$ (with $u^0=1$). All powers of $a$ commute. For $j\ge1$ and $k\ge0$ put $f_{j,k}=(-1)^jt^ju^k$. Then $f_{j,0}=\alpha^{-j}a^j\in P$, and since $1-t=u$,
+\[
+f_{j,k}+f_{j+1,k}=(-1)^jt^ju^k(1-t)=f_{j,k+1}.
+\]
+By induction on $k$, every $f_{j,k}$ lies in $P$. Since $u^{m+1}=0$ we have $t^ju^m=u^m$, so $f_{1,m}=-u^m$ and $f_{2,m}=u^m$ both lie in $P$. As $u^m\ne0$, this contradicts $P\cap(-P)=\{0\}$.
+\end{proof}
+
+Let $U=1+\n$, a group under multiplication (unipotent group). Transport its law to $\n$ by $x\circ y=x+y+xy$, so that $(1+x)(1+y)=1+x\circ y$.
+
+\begin{theorem}\label{thm:decomposition}
+For an $\R$-cone $P\subseteq A$ put
+\[
+P_0=P\cap\n,\qquad K=\{x\in\n:\ 1+x\in P\}.
+\]
+Then $P=\{0\}\cup\R_{>0}(1+K)\cup P_0$; $K$ is convex with $K\circ K\subseteq K$; $P_0$ is an $\R$-cone contained in $\n$; and
+\begin{equation}\label{eq:compat}
+K+P_0\subseteq K,\qquad (1+K)P_0\subseteq P_0,\qquad P_0(1+K)\subseteq P_0.
+\end{equation}
+Conversely, for any such pair $(K,P_0)$ the set $\{0\}\cup\R_{>0}(1+K)\cup P_0$ is an $\R$-cone. These assignments are mutually inverse.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:body} each $x\in P\setminus\n$ has $\body(x)>0$, so $x=\body(x)(1+k)$ with $k\in K$. Convexity follows from $a(1+x)+b(1+y)=(a+b)\bigl(1+\tfrac{ax+by}{a+b}\bigr)$; the semigroup property from $(1+x)(1+y)=1+x\circ y$; and $K+P_0\subseteq K$ from $(1+k)+z\in P\cap(1+\n)$ for $z\in P_0$. The products in \eqref{eq:compat} lie in $P\cap\n=P_0$, since $\n$ is an ideal. Conversely, let $Q=\{0\}\cup\R_{>0}(1+K)\cup P_0$. For $a,b>0$, $k,k'\in K$ and $z,z'\in P_0$ we have $a(1+k)+b(1+k')=(a+b)\bigl(1+\tfrac{ak+bk'}{a+b}\bigr)\in Q$ by convexity; $a(1+k)+z=a\bigl(1+(k+z/a)\bigr)\in Q$ because $z/a\in P_0$ and $K+P_0\subseteq K$; $a(1+k)\cdot b(1+k')=ab(1+k\circ k')\in Q$; $a(1+k)z\in P_0$ and $z\,a(1+k)\in P_0$ by \eqref{eq:compat}; and $z+z',zz'\in P_0$. Closure under positive scalars is clear. If $x$ and $-x$ both lie in it, then $\body(x)$ and $-\body(x)$ are both $\ge0$, so $x\in P_0\cap(-P_0)=\{0\}$.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:decomposition} isolates where anticommutativity enters: the set $K$ may be as large as all of $\n$ (take $P_0=\{0\}$; then $P=\{x:\body(x)>0\}\cup\{0\}$ is always an $\R$-cone), whereas $P_0$ is severely restricted, as Section~\ref{sec:grassmann} shows.
+\end{remark}
+
+\begin{theorem}[Dual numbers]\label{thm:dual}
+Let $A=\R[\varepsilon]/(\varepsilon^2)$. The $\R$-cones of $A$ are exactly the sets
+\[
+P=\{0\}\cup\{a(1+k\varepsilon):a>0,\ k\in I\}\cup P_0,
+\]
+where $P_0\in\{\{0\},\ \R_{\ge0}\varepsilon,\ \R_{\le0}\varepsilon\}$ and $I\subseteq\R$ is one of
+\[
+\emptyset,\quad\{0\},\quad\R,\quad[c,\infty),\quad(c,\infty),\quad(-\infty,-c],\quad(-\infty,-c)\qquad(c\ge0),
+\]
+subject to $I+\R_{\ge0}\subseteq I$ if $P_0=\R_{\ge0}\varepsilon$, and $I+\R_{\le0}\subseteq I$ if $P_0=\R_{\le0}\varepsilon$. Exactly two of them are total: $I=\R$ with $P_0=\R_{\ge0}\varepsilon$ or with $P_0=\R_{\le0}\varepsilon$ (the lexicographic orders with $\varepsilon$ a positive, respectively negative, infinitesimal).
+\end{theorem}
+
+\begin{proof}
+Here $\n=\R\varepsilon$ and $x\circ y=x+y$. Identify $K$ with $I\subseteq\R$. By Theorem~\ref{thm:decomposition} the conditions are: $I$ is convex with $I+I\subseteq I$; $P_0$ is a pointed convex cone in the line $\R\varepsilon$; $(1+k\varepsilon)z=z$ for $z\in P_0$ (automatic); and $I+P_0\subseteq I$. A non-empty convex $I$ with $I+I\subseteq I$ containing some $x>0$ contains every $nx$, so it is unbounded above. If it also contains a negative number $y$, it likewise contains every $ny$, so it is unbounded below as well, and by convexity $I=\R$. Otherwise $I\subseteq[0,\infty)$, and $I$ is $\{0\}$ or an interval $[c,\infty)$ or $(c,\infty)$ with $c\ge0$; all of these satisfy $I+I\subseteq I$. The case $I\subseteq(-\infty,0]$ is symmetric. Totality forces $I=\R$ and $P_0\ne\{0\}$.
+\end{proof}
+
+\section{Grassmann algebras}\label{sec:grassmann}
+
+\subsection{The upper bound}
+
+\begin{theorem}\label{thm:grassmann-upper}
+Let $P\subseteq\Lambda_n$ satisfy \eqref{eq:cone}. Every product of $N(n)=\lceil n/2\rceil+1$ elements of $P\cap\m$ is zero.
+\end{theorem}
+
+\begin{proof}
+Apply Theorem~\ref{thm:positiveNH} with $L=\m$ and Lemma~\ref{lem:nilindex}. Alternatively, Proposition~\ref{prop:symmetrization} with $r=N(n)$ shows directly that $\sum_\sigma z_{\sigma(1)}\cdots z_{\sigma(r)}\in\m^{2r}+\m^{2r-1}=0$, because $e_i\in\m^2$ and $o_i\in\m$; each summand lies in $P$, so every summand vanishes by Lemma~\ref{lem:sum-zero}.
+\end{proof}
+
+\begin{corollary}\label{cor:rank-upper}
+If $z_1,\dots,z_r\in P\cap\m$ have linearly independent linear parts $\ell_1,\dots,\ell_r$, then $r\le\lceil n/2\rceil$.
+\end{corollary}
+\begin{proof}
+The component of $z_1\cdots z_r$ in $\Lambda^r$ is $\ell_1\wedge\dots\wedge\ell_r\ne0$, so $z_1\cdots z_r\ne0$. By Theorem~\ref{thm:grassmann-upper}, $r<N(n)$.
+\end{proof}
+
+\begin{corollary}\label{cor:total}
+$\Lambda_n$ admits a total order compatible with multiplication \textup{(}i.e.\ a positive cone with $P\cup(-P)=\Lambda_n$\textup{)} if and only if $n\le1$.
+\end{corollary}
+\begin{proof}
+For $n=1$ see Theorem~\ref{thm:dual}. If $P$ is total, choose signs $\epsilon_i$ with $\epsilon_i\theta_i\in P$. These $n$ elements have independent linear parts, so $n\le\lceil n/2\rceil$, forcing $n\le1$.
+\end{proof}
+
+\begin{corollary}\label{cor:Lambda2}
+For $n=2$, the possible $P_0=P\cap\m$ of $\R$-cones $P\subseteq\Lambda_2$ are exactly the pointed convex cones $C\subseteq\m$ whose elements have linear parts on a common line $\ell\subseteq V$; equivalently, $C\subseteq\ell\oplus\R\theta_1\theta_2$ for some line $\ell$.
+\end{corollary}
+\begin{proof}
+Here $N(2)=2$, so $P_0P_0=0$. For $x=x_1+a\theta_1\theta_2$ and $y=y_1+b\theta_1\theta_2$ with $x_1,y_1\in V$, we have $xy=x_1\wedge y_1$, so $P_0P_0=0$ iff all linear parts are pairwise proportional. Conversely, such a $C$ satisfies $CC=0$, and $(K,P_0)=(\emptyset,C)$ satisfies \eqref{eq:compat}.
+\end{proof}
+
+\subsection{Sharpness}
+
+The following example shows that the naive conclusion ``at most one infinitesimal direction can be positive'' drawn from Lemma~\ref{lem:anticommuting} is false.
+
+\begin{example}\label{ex:basic}
+In $\Lambda_3$ let $z=\theta_1-\theta_1\theta_3$ and $w=\theta_2$. Then
+\[
+zw=\theta_1\theta_2+\theta_1\theta_2\theta_3,\qquad wz=-\theta_1\theta_2+\theta_1\theta_2\theta_3,
+\]
+and every product of three of $z,w$ vanishes. The functional that sums the coefficients of $\theta_1,\theta_2,\theta_1\theta_2\theta_3$ takes the value $1$ on each of $z,w,zw,wz$, so the convex cone spanned by these four elements is pointed; it is closed under multiplication because every other product of $z$'s and $w$'s (such as $z^2=w^2=0$) is zero.
+\end{example}
+
+The general construction uses $r-1$ auxiliary generators to ``tilt'' $r$ independent directions.
+
+\begin{theorem}\label{thm:construction}
+Let $r\ge1$ and let $\Lambda_{2r-1}$ have generators $\theta_1,\dots,\theta_r,\eta_1,\dots,\eta_{r-1}$. Put
+\[
+z_1=\theta_1,\qquad z_k=\theta_k(1+\eta_{k-1})\quad(2\le k\le r).
+\]
+Let $C$ be the convex cone spanned by all products $z_{i_1}\cdots z_{i_s}$ \textup{(}$s\ge1$\textup{)}. Then $C$ is closed under addition, multiplication and non-negative scalars, and $C\cap(-C)=\{0\}$. Moreover $z_1\cdots z_r\ne0$, and the $z_k$ have linearly independent linear parts.
+\end{theorem}
+
+\begin{proof}
+Let $\Lambda(\eta)$ be the subalgebra generated by the $\eta_j$ and $\alpha$ its parity automorphism ($\alpha=\pm1$ on even/odd elements). Supercommutativity gives $\theta_iu=\alpha(u)\theta_i$, equivalently $u\theta_i=\theta_i\alpha(u)$, for $u\in\Lambda(\eta)$. Put $u_1=1$ and $u_k=1+\eta_{k-1}$. Moving all $\theta$'s to the left in $z_{i_1}\cdots z_{i_s}=\theta_{i_1}u_{i_1}\cdots\theta_{i_s}u_{i_s}$ yields
+\begin{equation}\label{eq:word}
+z_{i_1}\cdots z_{i_s}=\theta_{i_1}\cdots\theta_{i_s}\cdot F,\qquad F=\prod_{p=1}^{s}\alpha^{\,s-p}(u_{i_p})=\prod_{\substack{1\le p\le s\\ i_p\ne1}}\bigl(1+(-1)^{s-p}\eta_{i_p-1}\bigr),
+\end{equation}
+with the product in increasing order of $p$. If an index repeats, the word is $0$. Otherwise let $S=\{i_1,\dots,i_s\}$, let $\sigma$ be the ordering $(i_1,\dots,i_s)$ of $S$, so that $\theta_{i_1}\cdots\theta_{i_s}=\sgn(\sigma)\theta_S$, and let $S'=\{i-1:i\in S,\ i\ge2\}$. Every monomial of the word lies in $\theta_S\Lambda(\eta)$, and since the $\eta_{i_p-1}$ in \eqref{eq:word} are distinct, the coefficient of the monomial $\theta_S\eta_{S'}$ is
+\[
+\sgn(\sigma)\cdot\sgn(\tau)\cdot\prod_{p:\ i_p\ne1}(-1)^{s-p},
+\]
+where $\tau$ is the ordering of $S\setminus\{1\}$ induced by $\sigma$. We claim this number $\epsilon_S$ depends only on $S$:
+\begin{itemize}[leftmargin=2em]
+\item If $1\notin S$, then $\tau=\sigma$ and $\epsilon_S=\prod_{p=1}^s(-1)^{s-p}=(-1)^{s(s-1)/2}$.
+\item If $1\in S$ occurs at position $q$, then moving the least element to the front gives $\sgn(\sigma)=(-1)^{q-1}\sgn(\tau)$. Hence
+$\epsilon_S=(-1)^{q-1}\cdot(-1)^{s(s-1)/2-(s-q)}=(-1)^{s(s-1)/2+s+1}$.
+\end{itemize}
+Define a linear functional $f$ on $\Lambda_{2r-1}$ by
+\[
+f(x)=\sum_{\emptyset\ne S\subseteq\{1,\dots,r\}}\epsilon_S\cdot\bigl[\text{coefficient of }\theta_S\eta_{S'}\text{ in }x\bigr].
+\]
+Every non-zero word lies in a single sector $\theta_S\Lambda(\eta)$, so $f(w)=\epsilon_S^2=1$ for each non-zero word $w$. Let $x\in C\cap(-C)$ and write $x=\sum\lambda_ww$ as a finite sum over non-zero words $w$ with $\lambda_w\ge0$. Then $f(x)=\sum\lambda_w\ge0$; since also $-x\in C$, the same argument gives $f(-x)\ge0$. Hence $\sum\lambda_w=0$, all $\lambda_w=0$, and $x=0$. Closure of $C$ under multiplication holds because the product of two words is a word. Finally, the component of $z_1\cdots z_r$ in $\Lambda^r$ is $\theta_1\cdots\theta_r\ne0$, and the linear part of $z_k$ is $\theta_k$.
+\end{proof}
+
+\begin{corollary}\label{cor:rho}
+For every $n\ge1$, $\rho(n)=\lceil n/2\rceil$. Moreover
+\[
+\max_P\ \min\{k:\ (P\cap\m)^k=0\}=\lceil n/2\rceil+1,
+\]
+the maximum being over positive cones $P\subseteq\Lambda_n$, and it is attained by an $\R$-cone containing $1$.
+\end{corollary}
+\begin{proof}
+The upper bounds are Theorem~\ref{thm:grassmann-upper} and Corollary~\ref{cor:rank-upper}: if the image of $\operatorname{span}(P\cap\m)$ in $\m/\m^2$ has dimension $d$, then, since this image is spanned by the images of elements of $P\cap\m$, we can choose $z_1,\dots,z_d\in P\cap\m$ with linearly independent linear parts, so $d\le\lceil n/2\rceil$. For the lower bounds let $r=\lceil n/2\rceil$; then $2r-1\le n$, and $\Lambda_{2r-1}\subseteq\Lambda_n$ is a subalgebra. The cone $C$ of Theorem~\ref{thm:construction}, enlarged to $P=\R_{\ge0}1+C$, is an $\R$-cone of $\Lambda_n$ (pointed because $\body$ vanishes on $C$), with $P\cap\m=C\supseteq\{z_1,\dots,z_r\}$, $z_1\cdots z_r\ne0$, and independent linear parts.
+\end{proof}
+
+\begin{remark}[Interpretation]
+For $\m\subseteq\Lambda_n$, the nilpotency index is $n+1$, while the nil index (the bound for powers of single elements) is $\lceil n/2\rceil+1$. Corollary~\ref{cor:rho} says that positive infinitesimals realize exactly the nil index: with respect to products they behave as if they commuted. In the language of the introduction, \emph{the order lives on the $c$-number part}: the body is monotone (Theorem~\ref{thm:body}), and the anticommuting part can support positivity only in about half of its directions, at the price of using the other half as auxiliary ``tilting'' directions.
+\end{remark}
+
+\section{Clifford algebras}\label{sec:clifford}
+
+Let $\Cl_{p,q}$ be the real Clifford algebra generated by $e_1,\dots,e_{p+q}$ with $e_ie_j+e_je_i=0$ for $i\ne j$, $e_i^2=1$ for $i\le p$ and $e_i^2=-1$ for $i>p$. We call an $\R$-cone \emph{non-trivial} if it is not contained in $\R_{\ge0}1$.
+
+\begin{lemma}\label{lem:CH}
+Every $\R$-cone in $\C$ or in $\HH$ is contained in $\R_{\ge0}1$.
+\end{lemma}
+\begin{proof}
+Let $P\subseteq\C$ be an $\R$-cone and $0\ne z\in P$, $z=|z|e^{i\varphi}$ with $\varphi\in[0,2\pi)$. Since $z^k\in P$ and $P$ is closed under positive scalars, $e^{ik\varphi}\in P$ for all $k\ge1$. As $P$ is pointed, $P\ne\C$; hence its closure is a proper closed convex cone in $\R^2$ (for a convex set the interior of the closure equals the interior \cite[Thm.~6.3]{Rockafellar}; so if the closure were $\R^2$, then $P$ would contain the interior $\R^2$), and therefore $P\subseteq\{g\ge0\}$ for some non-zero real-linear $g\colon\C\to\R$. If $\varphi/2\pi$ is irrational, the directions $e^{ik\varphi}$ are dense in the unit circle and so meet the open set $\{g<0\}$, a contradiction. If $\varphi=2\pi a/b$ in lowest terms with $b\ge2$, then $\sum_{k=1}^{b}e^{ik\varphi}=0$ is a sum of non-zero elements of $P$, contradicting Lemma~\ref{lem:sum-zero}. Hence $\varphi=0$ and $z\in\R_{>0}$. For $\HH$, every $z\in\HH$ lies in a subalgebra $\R+\R v\cong\C$, where $v$ is a purely imaginary unit quaternion (proportional to the imaginary part of $z$, or arbitrary if $z\in\R$); the isomorphism is unital, so it maps $\R1$ to $\R1$, and $P\cap(\R+\R v)$ is an $\R$-cone there. By the case of $\C$, $z\in\R_{\ge0}1$.
+\end{proof}
+
+\begin{theorem}\label{thm:clifford}
+Let $p+q\ge1$. Then $\Cl_{p,q}$ admits a non-trivial $\R$-cone if and only if $(p,q)\notin\{(0,1),(0,2)\}$. In every $\R$-cone of $\Cl_{p,q}$, at most one of $\pm e_i,\pm e_j$ \textup{(}$i\ne j$\textup{)} is positive.
+\end{theorem}
+\begin{proof}
+By the structure theory of real Clifford algebras \cite{LawsonMichelsohn,Porteous}, $\Cl_{p,q}$ is isomorphic to $M_k(D)$ or to $M_k(D)\oplus M_k(D)$ with $D\in\{\R,\C,\HH\}$. In $M_k(D)$ with $k\ge2$, the real matrices with non-negative entries form a non-trivial $\R$-cone (it contains the idempotent $E_{11}$). In $B\oplus B$ the set $\R_{\ge0}(1,0)+\R_{\ge0}(0,1)$ is a non-trivial $\R$-cone. Hence a non-trivial $\R$-cone exists unless $\Cl_{p,q}$ is a division algebra $D$. If $p+q\ge3$, then $\dim\Cl_{p,q}=2^{p+q}\ge8>4\ge\dim D$, so $\Cl_{p,q}$ is not a division algebra. For $p+q\le2$ we have $\Cl_{1,0}\cong\R\oplus\R$ and $\Cl_{2,0}\cong\Cl_{1,1}\cong M_2(\R)$, which are not division algebras, while $\Cl_{0,1}\cong\C$ and $\Cl_{0,2}\cong\HH$ are. Lemma~\ref{lem:CH} shows that $\C$ and $\HH$ admit no non-trivial $\R$-cone. The last statement follows from Lemma~\ref{lem:anticommuting}, since $e_ie_j$ is invertible.
+\end{proof}
+
+\begin{remark}\label{rem:DMS}
+For $\C$, Lemma~\ref{lem:CH} overlaps with a classical result of DeMarr and Steger \cite{DeMarrSteger}, who also assume that every element is a difference of two positive elements (directedness); we do not, and we also treat $\HH$ and all Clifford algebras. The $\R$-scalar closure is essential: if only $\Q_{\ge0}P\subseteq P$ and \eqref{eq:cone} are required, then $\C$ does carry non-trivial directed and even lattice orders \cite{BaoZhang,He}.
+\end{remark}
+
+\section{Open problems}\label{sec:open}
+
+\begin{problem}
+Classify the convex subsemigroups $K$ of the unipotent group $(1+\m,\cdot)$ of $\Lambda_n$ for $n\ge2$ (the case $n=1$ is Theorem~\ref{thm:dual}). Which of them are maximal subject to \eqref{eq:compat} for a given $P_0$?
+\end{problem}
+
+\begin{problem}
+Determine $\delta(n)=\max_P\dim\operatorname{span}(P\cap\m)$ for $P\subseteq\Lambda_n$. Corollary~\ref{cor:rho} gives $\delta(n)\le2^n-1-\lfloor n/2\rfloor$. More generally, describe the maximal positive cones of $\Lambda_n$ up to automorphism.
+\end{problem}
+
+\begin{problem}
+Extend Theorem~B to supercommutative local algebras $A$ with even nilpotents, for instance $\Lambda_n\otimes\R[x]/(x^k)$. Theorem~\ref{thm:positiveNH} applies with $N$ the nil index of the maximal ideal; is it attained by positive elements with independent linear parts? In infinitely many generators no uniform bound exists, but positive elements of any finite subalgebra obey Theorem~B.
+\end{problem}
+
+\begin{problem}
+Relate the ``tilting'' construction of Theorem~\ref{thm:construction} to supergeometry: the functor-of-points description of supermanifolds evaluates on Grassmann algebras, and it is natural to ask which orders on $\Lambda_n$ are functorial in $n$.
+\end{problem}
+
+\subsection*{Acknowledgements and use of AI}
+This work was carried out with extensive use of the AI assistant Claude (Anthropic). The AI was used to explore and develop the arguments and proofs, to check the proofs line by line, to search the literature and verify the bibliography, to draft, revise and translate the manuscript (including its Japanese version), to write the computer checks of Appendix~\ref{app:computer}, and to write the Lean formalization described in Appendix~\ref{app:lean}. The author has read and checked all of the material and takes full responsibility for the content of this paper, including any errors. The Lean formalization provides a check of the main proofs that does not rely on trusting either the author or the AI, up to the correctness of the formal statements.
+
+\appendix
+\section{Computer checks}\label{app:computer}
+
+All results above are proved in the text. In addition, the main results are formalized in Lean (Appendix~\ref{app:lean}). As a further, independent sanity check we implemented exact rational arithmetic in $\Lambda_n$ and tested the following. (i) The symmetrization identity of Proposition~\ref{prop:symmetrization} on random elements of $\Lambda_n$ with $n\le7$ and $r\le4$. (ii) Pointedness of the cones in Theorem~\ref{thm:construction} for $r=2,3,4$ ($n=3,5,7$). Pointedness of a finitely generated cone was decided by Gordan's alternative: it is pointed iff some linear functional is positive on all generators. A rational functional was then checked exactly. (iii) Random searches (about $2\times10^4$ trials) for four positive elements with independent linear parts in $\Lambda_6$ found none, in agreement with Corollary~\ref{cor:rank-upper}.
+
+\section{Formalization in Lean}\label{app:lean}
+
+The results of Sections~\ref{sec:prelim}--\ref{sec:clifford} (all lemmas, propositions, theorems and corollaries), together with Remark~\ref{rem:NH}(2),(3), Remark~4.3, Example~\ref{ex:basic} and the bound on $\delta(n)$ stated in Section~\ref{sec:open}, have been formalized in the proof assistant Lean~4 with the Mathlib library (Lean and Mathlib v4.36.0). The formalization contains no \texttt{sorry}, and the main theorems depend only on Lean's standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. In a few places the formal proof is more general or takes a different route: Theorem~\ref{thm:positiveNH} is proved over an arbitrary ring for an additively closed subset $L$, using an inclusion--exclusion form of polarization; Theorem~\ref{thm:body} only uses that every element of the kernel of the body map is nilpotent; Proposition~\ref{prop:symmetrization} is derived from polarization and the binomial formula; in Theorem~\ref{thm:construction} only the non-vanishing of the coefficients $\epsilon_S$ is proved, not their values; and the first part of Theorem~\ref{thm:clifford} is proved without the classification of real Clifford algebras, using the idempotent $(1+u)/2$ for an odd element $u$ with $u^2=1$. Not formalized are the bounds of Kuzmin and Razmyslov quoted in Remark~\ref{rem:NH}(2), Remark~\ref{rem:DMS} and the interpretation in Remark~5.8. The source code, with a table matching each Lean file to the paper, is available at
+\url{https://github.com/sig328k/positive-cones-grassmann}.
+
+\begin{thebibliography}{99}
+
+\bibitem{AlpayPS}
+D.~Alpay, I.~L.~Paiva, D.~C.~Struppa,
+\emph{Positivity, rational Schur functions, Blaschke factors, and other related results in the Grassmann algebra},
+Integral Equations Operator Theory \textbf{91} (2019), Paper No.~8, doi:10.1007/s00020-019-2506-6, arXiv:1810.02843.
+
+\bibitem{BirkhoffPierce}
+G.~Birkhoff, R.~S.~Pierce,
+\emph{Lattice-ordered rings},
+An.\ Acad.\ Brasil.\ Ci\^enc.\ \textbf{28} (1956), 41--69.
+
+\bibitem{Deligne}
+P.~Deligne,
+\emph{Cat\'egories tensorielles},
+Mosc.\ Math.\ J.\ \textbf{2} (2002), 227--248.
+
+\bibitem{Fuchs}
+L.~Fuchs,
+\emph{Partially Ordered Algebraic Systems},
+Pergamon Press, Oxford, 1963.
+
+\bibitem{Higman}
+G.~Higman,
+\emph{On a conjecture of Nagata},
+Proc.\ Cambridge Philos.\ Soc.\ \textbf{52} (1956), 1--4.
+
+\bibitem{Kuzmin}
+E.~N.~Kuzmin,
+\emph{On the Nagata--Higman theorem},
+in: Mathematical Structures, Computational Mathematics, Mathematical Modeling, Sofia, 1975, 101--107 (in Russian).
+
+\bibitem{Lavric}
+B.~Lavri\v{c},
+\emph{The nil radical of an Archimedean partially ordered ring with positive squares},
+Comment.\ Math.\ Univ.\ Carolin.\ \textbf{35} (1994), 231--238.
+
+\bibitem{LawsonMichelsohn}
+H.~B.~Lawson, M.-L.~Michelsohn,
+\emph{Spin Geometry},
+Princeton University Press, 1989.
+
+\bibitem{Nagata}
+M.~Nagata,
+\emph{On the nilpotency of nil-algebras},
+J.\ Math.\ Soc.\ Japan \textbf{4} (1952), 296--301.
+
+\bibitem{Rockafellar}
+R.~T.~Rockafellar,
+\emph{Convex Analysis},
+Princeton University Press, 1970.
+
+\bibitem{Porteous}
+I.~R.~Porteous,
+\emph{Clifford Algebras and the Classical Groups},
+Cambridge University Press, 1995.
+
+\bibitem{Razmyslov}
+Yu.~P.~Razmyslov,
+\emph{Trace identities of full matrix algebras over a field of characteristic zero},
+Izv.\ Akad.\ Nauk SSSR Ser.\ Mat.\ \textbf{38} (1974), 723--756; English transl.\ Math.\ USSR-Izv.\ \textbf{8} (1974), 727--760.
+
+\bibitem{DeMarrSteger}
+R.~DeMarr, A.~Steger,
+\emph{On elements with negative squares},
+Proc.\ Amer.\ Math.\ Soc.\ \textbf{31} (1972), no.~1, 57--60.
+
+\bibitem{BaoZhang}
+H.~Bao, Y.~Zhang,
+\emph{A lattice order on the complex field},
+arXiv:2610.38300 (2026).
+
+\bibitem{He}
+Z.~He,
+\emph{The existence of the compatible lattice order on the complex field $\C$},
+arXiv:2610.37155 (2026).
+
+\bibitem{Goel}
+D.~Goel,
+\emph{Improving Razmyslov's (1974) bound: the Nagata--Higman index is at most $n^2-2$ for $n\ge3$},
+arXiv:2611.26641 (2026).
+
+\end{thebibliography}
+\end{document}

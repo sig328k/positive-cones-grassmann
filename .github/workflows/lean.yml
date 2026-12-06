@@ -1,0 +1,20 @@
+name: Lean build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: "lean"
+      - name: Check axioms (no sorryAx)
+        working-directory: lean
+        run: |
+          lake env lean AxiomsCheck.lean | tee axioms.txt
+          if grep -q sorryAx axioms.txt; then echo "sorryAx found"; exit 1; fi

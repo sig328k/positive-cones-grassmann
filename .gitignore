@@ -1,0 +1,11 @@
+# Lean / Lake build outputs
+lean/.lake/
+lean/axioms.txt
+# LaTeX auxiliary files
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk

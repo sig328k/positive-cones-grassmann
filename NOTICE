@@ -1,0 +1,6 @@
+Positive cones on Grassmann algebras — Lean 4 formalization
+Copyright 2026 Kiyomasa Mitsuya
+
+The Lean code in the lean/ directory is licensed under the Apache License,
+Version 2.0 (see LICENSE). The paper in the paper/ directory is licensed under
+CC BY 4.0 (see paper/LICENSE).
