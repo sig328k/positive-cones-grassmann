@@ -6,7 +6,7 @@ authors:
   - family-names: "Mitsuya"
     given-names: "Kiyomasa"
     orcid: "https://orcid.org/0009-0006-8408-250X"
-version: "1.0.0"
+version: "1.1.0"
 date-released: "2026-12-07"
 license: Apache-2.0
 keywords:
