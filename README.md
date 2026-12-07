@@ -1,6 +1,6 @@
 # Positive cones on Grassmann algebras
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24908541.svg)](https://doi.org/10.5281/zenodo.24908541)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24908540.svg)](https://doi.org/10.5281/zenodo.24908540)
 
 This repository contains the paper
 
@@ -85,9 +85,11 @@ The GitHub Actions workflow in `.github/workflows/lean.yml` runs the same steps 
 
 ## How to cite
 
-Please cite the Zenodo archive:
+Please cite the Zenodo archive (this DOI always resolves to the latest version):
 
-> Kiyomasa Mitsuya, *Positive cones on Grassmann algebras: a positive Nagata–Higman theorem and the rank of positive infinitesimals* (paper and Lean 4 formalization), Zenodo, 2026. https://doi.org/10.5281/zenodo.24908541
+> Kiyomasa Mitsuya, *Positive cones on Grassmann algebras: a positive Nagata–Higman theorem and the rank of positive infinitesimals* (paper and Lean 4 formalization), Zenodo, 2026. https://doi.org/10.5281/zenodo.24908540
+
+DOIs of individual versions: v1.0.0 — [10.5281/zenodo.24908541](https://doi.org/10.5281/zenodo.24908541); v1.1.0 — [10.5281/zenodo.24918290](https://doi.org/10.5281/zenodo.24918290).
 
 Machine-readable citation metadata is in `CITATION.cff`.
 
