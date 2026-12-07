@@ -1,7 +1,7 @@
 # 論文「Positive cones on Grassmann algebras」の Lean 4 形式化
 
 Lean 4（v4.36.0）と Mathlib（v4.36.0）で、論文の主要な定理を形式化したプロジェクトです。
-`lake build` は **エラーなし・`sorry` なし** で通ります（2026-12-06 確認）。
+`lake build` は **エラーなし・`sorry` なし** で通ります（2026-12-07 確認）。
 `AxiomsCheck.lean` を `lake env lean AxiomsCheck.lean` で実行すると、主要定理が Lean 標準の公理
 （`propext`, `Classical.choice`, `Quot.sound`）だけに依存し、`sorryAx` を使っていないことを確認できます。
 
@@ -36,6 +36,19 @@ lake build
 | `Example65.lean` | Example 5.5 | `Λ_3` の `z = θ_1 - θ_1θ_3`, `w = θ_2` の張る錐 |
 | `Delta.lean` | Problem 7.2 の前置き | `δ(n) = max_P dim span(P ∩ 𝔪) ≤ 2^n - 1 - ⌊n/2⌋` |
 | `Tilting.lean` | Theorem 5.6, Corollary 5.7（定理 B(ii)） | tilting 構成。`ρ(n) = ⌈n/2⌉` と `max_P min{k : (P∩𝔪)^k = 0} = ⌈n/2⌉+1` |
+| `Hierarchy.lean` | Problem 7.2 への解答（`open_problems/solutions.md` 補題 1.3） | 階層的な汎関数 `g_k` があれば語の生成する凸錐は ℝ-cone（`hierCone`）。`δ(n)` の下界の抽象部分 |
+| `WeightFilt.lean` | 同 定理 1 の準備 | 係数の展開、重み付きフィルトレーション `G_w`、生成元を消す準同型、係数の連続性 |
+| `DeltaLower.lean` | 同 定理 1 の下界 | `δ(n) ≥ 2^n - n + (n mod 2)`（`n ≥ 2`）を実現する ℝ-cone の構成 |
+| `Matching.lean` | 同 補題 1.2 の組合せ論 | 禁止辺が `k - 1` 本以下なら一意性つきの完全マッチングがある（貪欲法） |
+| `DeltaUpperCore.lean` | 同 補題 1.2 | 積 `t_0 ⋯ t_{m-1} u_0 ⋯ u_{k-1}` の最高次の係数が `0` でない |
+| `DeltaUpper.lean` | 同 定理 1 の上界 | ピボット選択・次元公式・`GL` 座標変換で `δ(n) ≤ 2^n - n + (n mod 2)`。下界と合わせて **`δ(n) = 2^n - n + (n mod 2)`**（`delta_eq`）、`δ(1) = 1`（`delta_one`） |
+| `MaxK2.lean` | Problem 7.1 への解答（同 定理 4） | `n = 2` で、与えられた `P₀` と両立する `K` の中に最大のものがあり、`𝔪` か平面 `ℝv ⊕ ℝθ₁θ₂` |
+| `K2Classification.lean` | Problem 7.1 への解答（同 定理 3 の一部） | `n = 2` の凸部分半群 `K` は平面型か、線形部分が平行でない 2 元をもちその上のファイバーが直線全体（Heisenberg 型のずれ） |
+| `K2ClassificationB.lean` | Problem 7.1 への解答（同 定理 3） | **`n = 2` の `K` の完全な分類**（`classification_n2`）。境界の和は平行（支持汎関数）、内部のファイバーは直線全体、開型 (B) の必要十分条件 |
+| `SuperLocalTools.lean` | 同 定理 2 の準備 | 生成元の拡大写像と係数、部分集合の生成元で書ける元の係数の分解、単調な添字の埋め込み |
+| `SuperLocalRealize.lean` | 同 定理 2 の準備 | `x_i ↦ Σ θ_{2p}θ_{2p+1}` による実現と、単項式 `x^α θ_S` の線形独立性 |
+| `SuperLocal.lean` | Problem 7.3 への解答（同 定理 2） | `A = ℝ[x]/(x_i^{k_i}) ⊗ Λ_n` の冪零指数 `N_A = Σ(k_i-1) + ⌈n/2⌉ + 1`、正の元の積の消滅、`N_A` を実現する ℝ-cone の構成 |
+| `Functorial.lean` | Problem 7.4 への解答（同 定理 5） | 符号反転 `θ_j ↦ -θ_j`（特に `GL(V)`）で不変な正錐は `P ∩ 𝔪 = {0}` |
 
 ## 論文より一般化された点
 
@@ -60,9 +73,11 @@ lake build
 
 ## まだ形式化していない部分
 
-論文の定理・系、Remark 3.2・Remark 4.3・Example 5.5・`δ(n)` の上界まで形式化済みです（2026-12-06）。
+論文の定理・系、Remark 3.2・Remark 4.3・Example 5.5・`δ(n)` の上界と、Section 7 の Problem への解答
+（`open_problems/solutions.md` の定理 1〜5、論文 Remark 7.5 で言及）は形式化済みです（2026-12-07）。
 形式化していないのは次のものだけです。
 
 * Remark 6.3（`ℚ≥0` 倍でしか閉じない錐なら ℂ に非自明な束順序がある）: 文献 [BaoZhang, He] の結果に依存するため。
 * Remark 3.2 (2) の Kuzmin・Razmyslov の評価（文献の結果の紹介）、Remark 5.8（解釈）。
-* Section 7 の Problem（未解決問題）。
+* Section 7 の Problem のうち、`open_problems/solutions.md` で解いていない部分（Problem 7.1 の `n ≥ 3` など）。
+* `open_problems/solutions.md` 定理 1 の `n ≤ 7` の数値確認（計算機実験。`open_problems/check_delta.py`）。

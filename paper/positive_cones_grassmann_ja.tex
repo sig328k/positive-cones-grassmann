@@ -350,21 +350,30 @@ $\C$ については、補題~\ref{lem:CH} は DeMarr--Steger \cite{DeMarrSteger
 
 \section{未解決問題}\label{sec:open}
 
-\begin{problem}
+\begin{problem}\label{prob:K}
 $n\ge2$ について、$\Lambda_n$ の単冪群 $(1+\m,\cdot)$ の凸部分半群 $K$ を分類せよ（$n=1$ は定理~\ref{thm:dual}）。与えられた $P_0$ に対して、\eqref{eq:compat} のもとで極大なものはどれか。
 \end{problem}
 
-\begin{problem}
+\begin{problem}\label{prob:delta}
 $P\subseteq\Lambda_n$ について $\delta(n)=\max_P\dim\operatorname{span}(P\cap\m)$ を決定せよ。系~\ref{cor:rho} から $\delta(n)\le2^n-1-\lfloor n/2\rfloor$ が得られる。より一般に、$\Lambda_n$ の極大な正錐を自己同型を除いて記述せよ。
 \end{problem}
 
-\begin{problem}
+\begin{problem}\label{prob:superlocal}
 定理 B を、偶の冪零元をもつ超可換局所代数 $A$（たとえば $\Lambda_n\otimes\R[x]/(x^k)$）へ拡張せよ。定理~\ref{thm:positiveNH} は、極大イデアルの nil 指数を $N$ として適用できる。この値は、1 次部分が独立な正の元によって達成されるか。生成元が無限個の場合に一様な上界は存在しないが、任意の有限部分代数の正の元は定理 B に従う。
 \end{problem}
 
-\begin{problem}
+\begin{problem}\label{prob:functorial}
 定理~\ref{thm:construction} の「傾け」構成を超幾何学と関係づけよ。超多様体の点の関手による記述は Grassmann 代数上での値を用いるので、$\Lambda_n$ 上のどの順序が $n$ について関手的であるかを問うのは自然である。
 \end{problem}
+
+\begin{remark}[その後の結果と関連文献]\label{rem:further}
+問題~\ref{prob:delta}（$\delta(n)$ の値）、$n=2$ の場合の問題~\ref{prob:K}、代数 $\Lambda_n\otimes\R[x_1,\dots,x_m]/(x_1^{k_1},\dots,x_m^{k_m})$ に対する問題~\ref{prob:superlocal}、および問題~\ref{prob:functorial} の一つの自然な定式化への解答を、証明と Lean による形式化とともに、リポジトリ \url{https://github.com/sig328k/positive-cones-grassmann} のノート \texttt{open\_problems/solutions.md}（日本語）に記した。これらは本論文には含めない。ここでは関連する文献だけを記録しておく。
+
+(1) \emph{問題~\ref{prob:delta}.} $\Lambda^2(\R^{2k})$ を実交代 $2k\times2k$ 行列の空間と同一視すると $\omega^k=k!\,\mathrm{Pf}(\omega)\,\theta_1\cdots\theta_{2k}$ であり、偶の元どうしは可換なので、分極により「$k$ 個の元の積がすべて $0$ となる部分空間 $E\subseteq\Lambda^2(\R^{2k})$」は「階数 $2k-2$ 以下の交代行列からなる線形空間」と同じものである。階数 $2s$ 以下の $n\times n$ 交代行列からなる線形空間の最大次元は、十分大きな体の上で Meshulam~\cite{Meshulam} が決定し、de Seguins Pazzis~\cite{SeguinsPazzis} は任意の体の上でそれが $\max\bigl\{\binom{2s+1}{2},\binom{s}{2}+s(n-s)\bigr\}$ 以下であることを示した。$n=2k$、$s=k-1$、$k\ge2$ では最大値は $\binom{2k-1}{2}$ であり、このような $E$ の余次元は $2k-1$ 以上である。ノートで $\delta(n)$ の上界に用いた組合せ論的補題（余次元 $k-1$ 以上）は、このより強い評価の特別な場合である。
+
+(2) \emph{$n=2$ の場合の問題~\ref{prob:K}.} このとき $(1+\m,\cdot)$ は 3 次元 Heisenberg 群（を指数座標で書いたもの）である。閉凸錐（楔）$W$ の場合には分類が知られている。Hilgert と Hofmann~\cite[p.~485]{HilgertHofmann} は、3 次元 Heisenberg 代数の楔で Lie 半代数となるものを中心 $[L,L]$ を用いて記述し、同じ記述は Hofmann と Lawson~\cite{HofmannLawson} により任意の冪零 Lie 代数で成り立つ。ノートの分類は、これを錐とも閉集合とも限らない一般の凸集合 $K$ に拡張したものである。Abels と Vinberg~\cite{AbelsVinberg} は単連結冪零 Lie 群の閉部分半群を調べており、Heisenberg 群に関するその Lemma~4.3 は同じ現象（部分半群が中心の方向に広がること）を扱っている。
+\end{remark}
+
 
 \subsection*{謝辞と AI の利用について}
 本研究では、AI アシスタント Claude（Anthropic 社）を全面的に利用した。AI は、議論と証明の探索・構成、証明の逐行検証、先行文献の調査と参考文献の確認、原稿の執筆・改訂・翻訳（本日本語版を含む）、付録~\ref{app:computer} の計算機による検証、付録~\ref{app:lean} の Lean による形式化に用いた。著者はすべての内容を読んで確認しており、誤りを含め本論文の内容について全責任を負う。Lean による形式化は、形式的な主張の正しさを前提として、著者と AI のどちらも信頼する必要のない、主要な証明の検証を与える。
@@ -376,7 +385,7 @@ $P\subseteq\Lambda_n$ について $\delta(n)=\max_P\dim\operatorname{span}(P\ca
 
 \section{Lean による形式化}\label{app:lean}
 
-第~\ref{sec:prelim}--\ref{sec:clifford} 節の結果（すべての補題・命題・定理・系）と、注意~\ref{rem:NH} (2)(3)、注意~4.3、例~\ref{ex:basic}、第~\ref{sec:open} 節で述べた $\delta(n)$ の上界は、証明支援系 Lean~4 と数学ライブラリ Mathlib（Lean・Mathlib とも v4.36.0）で形式化してある。形式化には \texttt{sorry} が含まれず、主要な定理は Lean の標準公理 \texttt{propext}、\texttt{Classical.choice}、\texttt{Quot.sound} だけに依存する。いくつかの箇所では、形式的な証明はより一般的であるか、別の道筋をとる。定理~\ref{thm:positiveNH} は、包除原理の形の分極公式を用いて、任意の環と加法で閉じた部分集合 $L$ について証明した。定理~\ref{thm:body} は、body 写像の核の元がすべて冪零であることだけを使う。命題~\ref{prop:symmetrization} は分極公式と二項公式から導いた。定理~\ref{thm:construction} では係数 $\epsilon_S$ が $0$ でないことだけを示し、その値は計算していない。定理~\ref{thm:clifford} の前半は、実 Clifford 代数の分類定理を使わず、$u^2=1$ を満たす奇の元 $u$ から作る冪等元 $(1+u)/2$ を用いて証明した。形式化していないのは、注意~\ref{rem:NH} (2) で引用した Kuzmin と Razmyslov の評価、注意~\ref{rem:DMS}、注意~5.8 の解釈である。ソースコードと、各 Lean ファイルと論文の対応表は
+第~\ref{sec:prelim}--\ref{sec:clifford} 節の結果（すべての補題・命題・定理・系）と、注意~\ref{rem:NH} (2)(3)、注意~4.3、例~\ref{ex:basic}、第~\ref{sec:open} 節で述べた $\delta(n)$ の上界は、証明支援系 Lean~4 と数学ライブラリ Mathlib（Lean・Mathlib とも v4.36.0）で形式化してある。形式化には \texttt{sorry} が含まれず、主要な定理は Lean の標準公理 \texttt{propext}、\texttt{Classical.choice}、\texttt{Quot.sound} だけに依存する。いくつかの箇所では、形式的な証明はより一般的であるか、別の道筋をとる。定理~\ref{thm:positiveNH} は、包除原理の形の分極公式を用いて、任意の環と加法で閉じた部分集合 $L$ について証明した。定理~\ref{thm:body} は、body 写像の核の元がすべて冪零であることだけを使う。命題~\ref{prop:symmetrization} は分極公式と二項公式から導いた。定理~\ref{thm:construction} では係数 $\epsilon_S$ が $0$ でないことだけを示し、その値は計算していない。定理~\ref{thm:clifford} の前半は、実 Clifford 代数の分類定理を使わず、$u^2=1$ を満たす奇の元 $u$ から作る冪等元 $(1+u)/2$ を用いて証明した。形式化していないのは、注意~\ref{rem:NH} (2) で引用した Kuzmin と Razmyslov の評価、注意~\ref{rem:DMS}、注意~5.8 の解釈である。注意~\ref{rem:further} で触れた結果も同じリポジトリで形式化してある。ソースコードと、各 Lean ファイルと論文の対応表は
 \url{https://github.com/sig328k/positive-cones-grassmann}
 で公開している。
 
@@ -461,6 +470,31 @@ arXiv:2610.37155 (2026).
 D.~Goel,
 \emph{Improving Razmyslov's (1974) bound: the Nagata--Higman index is at most $n^2-2$ for $n\ge3$},
 arXiv:2611.26641 (2026).
+
+\bibitem{AbelsVinberg}
+H.~Abels, E.~B.~Vinberg,
+\emph{Subsemigroups of nilpotent Lie groups},
+J.\ Lie Theory \textbf{30} (2020), 171--178.
+
+\bibitem{HilgertHofmann}
+J.~Hilgert, K.~H.~Hofmann,
+\emph{Semigroups in Lie groups, semialgebras in Lie algebras},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{288} (1985), 481--504, doi:10.1090/S0002-9947-1985-0776389-7.
+
+\bibitem{HofmannLawson}
+K.~H.~Hofmann, J.~D.~Lawson,
+\emph{The local theory of semigroups in nilpotent Lie groups},
+Semigroup Forum \textbf{23} (1981), 343--357.
+
+\bibitem{Meshulam}
+R.~Meshulam,
+\emph{On two extremal matrix problems},
+Linear Algebra Appl.\ \textbf{114/115} (1989), 261--271.
+
+\bibitem{SeguinsPazzis}
+C.~de~Seguins~Pazzis,
+\emph{Affine spaces of symmetric or alternating matrices with bounded rank},
+arXiv:1507.06213.
 
 \end{thebibliography}
 \end{document}

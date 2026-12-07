@@ -342,21 +342,30 @@ For $\C$, Lemma~\ref{lem:CH} overlaps with a classical result of DeMarr and Steg
 
 \section{Open problems}\label{sec:open}
 
-\begin{problem}
+\begin{problem}\label{prob:K}
 Classify the convex subsemigroups $K$ of the unipotent group $(1+\m,\cdot)$ of $\Lambda_n$ for $n\ge2$ (the case $n=1$ is Theorem~\ref{thm:dual}). Which of them are maximal subject to \eqref{eq:compat} for a given $P_0$?
 \end{problem}
 
-\begin{problem}
+\begin{problem}\label{prob:delta}
 Determine $\delta(n)=\max_P\dim\operatorname{span}(P\cap\m)$ for $P\subseteq\Lambda_n$. Corollary~\ref{cor:rho} gives $\delta(n)\le2^n-1-\lfloor n/2\rfloor$. More generally, describe the maximal positive cones of $\Lambda_n$ up to automorphism.
 \end{problem}
 
-\begin{problem}
+\begin{problem}\label{prob:superlocal}
 Extend Theorem~B to supercommutative local algebras $A$ with even nilpotents, for instance $\Lambda_n\otimes\R[x]/(x^k)$. Theorem~\ref{thm:positiveNH} applies with $N$ the nil index of the maximal ideal; is it attained by positive elements with independent linear parts? In infinitely many generators no uniform bound exists, but positive elements of any finite subalgebra obey Theorem~B.
 \end{problem}
 
-\begin{problem}
+\begin{problem}\label{prob:functorial}
 Relate the ``tilting'' construction of Theorem~\ref{thm:construction} to supergeometry: the functor-of-points description of supermanifolds evaluates on Grassmann algebras, and it is natural to ask which orders on $\Lambda_n$ are functorial in $n$.
 \end{problem}
+
+\begin{remark}[Further results and related literature]\label{rem:further}
+Answers to Problem~\ref{prob:delta} (the value of $\delta(n)$), to Problem~\ref{prob:K} for $n=2$, to Problem~\ref{prob:superlocal} for the algebras $\Lambda_n\otimes\R[x_1,\dots,x_m]/(x_1^{k_1},\dots,x_m^{k_m})$, and to one natural formulation of Problem~\ref{prob:functorial} are given, with proofs and Lean formalizations, in the notes \texttt{open\_problems/solutions.md} of the repository \url{https://github.com/sig328k/positive-cones-grassmann} (in Japanese). They are not part of the present paper; here we only record literature that bears on them.
+
+(1) \emph{Problem~\ref{prob:delta}.} Identify $\Lambda^2(\R^{2k})$ with the space of real alternating $2k\times2k$ matrices. Then $\omega^k=k!\,\mathrm{Pf}(\omega)\,\theta_1\cdots\theta_{2k}$, and since even elements commute, polarization shows that a subspace $E\subseteq\Lambda^2(\R^{2k})$ in which all products of $k$ elements vanish is the same as a linear space of alternating matrices of rank at most $2k-2$. The maximal dimension of linear spaces of alternating $n\times n$ matrices of rank at most $2s$ was determined by Meshulam \cite{Meshulam} over sufficiently large fields, and de Seguins Pazzis \cite{SeguinsPazzis} showed over arbitrary fields that it is at most $\max\bigl\{\binom{2s+1}{2},\binom{s}{2}+s(n-s)\bigr\}$. For $n=2k$, $s=k-1$, $k\ge2$, the maximum is $\binom{2k-1}{2}$, so such an $E$ has codimension at least $2k-1$. The combinatorial lemma used in the notes to bound $\delta(n)$ from above (codimension at least $k-1$) is a special case of this stronger bound.
+
+(2) \emph{Problem~\ref{prob:K} for $n=2$.} Here $(1+\m,\cdot)$ is the three-dimensional Heisenberg group, written in exponential coordinates. For closed convex cones (wedges) $W$ the relevant classification is known: Hilgert and Hofmann \cite[p.~485]{HilgertHofmann} describe the wedges in the three-dimensional Heisenberg algebra that are Lie semialgebras in terms of the centre $[L,L]$, and the same description holds in every nilpotent Lie algebra by Hofmann and Lawson \cite{HofmannLawson}. The classification in the notes extends this to arbitrary convex subsets $K$, which need be neither cones nor closed. Abels and Vinberg \cite{AbelsVinberg} study closed subsemigroups of simply connected nilpotent Lie groups; their Lemma~4.3 for the Heisenberg group concerns the same phenomenon (subsemigroups spreading out in the direction of the centre).
+\end{remark}
+
 
 \subsection*{Acknowledgements and use of AI}
 This work was carried out with extensive use of the AI assistant Claude (Anthropic). The AI was used to explore and develop the arguments and proofs, to check the proofs line by line, to search the literature and verify the bibliography, to draft, revise and translate the manuscript (including its Japanese version), to write the computer checks of Appendix~\ref{app:computer}, and to write the Lean formalization described in Appendix~\ref{app:lean}. The author has read and checked all of the material and takes full responsibility for the content of this paper, including any errors. The Lean formalization provides a check of the main proofs that does not rely on trusting either the author or the AI, up to the correctness of the formal statements.
@@ -368,7 +377,7 @@ All results above are proved in the text. In addition, the main results are form
 
 \section{Formalization in Lean}\label{app:lean}
 
-The results of Sections~\ref{sec:prelim}--\ref{sec:clifford} (all lemmas, propositions, theorems and corollaries), together with Remark~\ref{rem:NH}(2),(3), Remark~4.3, Example~\ref{ex:basic} and the bound on $\delta(n)$ stated in Section~\ref{sec:open}, have been formalized in the proof assistant Lean~4 with the Mathlib library (Lean and Mathlib v4.36.0). The formalization contains no \texttt{sorry}, and the main theorems depend only on Lean's standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. In a few places the formal proof is more general or takes a different route: Theorem~\ref{thm:positiveNH} is proved over an arbitrary ring for an additively closed subset $L$, using an inclusion--exclusion form of polarization; Theorem~\ref{thm:body} only uses that every element of the kernel of the body map is nilpotent; Proposition~\ref{prop:symmetrization} is derived from polarization and the binomial formula; in Theorem~\ref{thm:construction} only the non-vanishing of the coefficients $\epsilon_S$ is proved, not their values; and the first part of Theorem~\ref{thm:clifford} is proved without the classification of real Clifford algebras, using the idempotent $(1+u)/2$ for an odd element $u$ with $u^2=1$. Not formalized are the bounds of Kuzmin and Razmyslov quoted in Remark~\ref{rem:NH}(2), Remark~\ref{rem:DMS} and the interpretation in Remark~5.8. The source code, with a table matching each Lean file to the paper, is available at
+The results of Sections~\ref{sec:prelim}--\ref{sec:clifford} (all lemmas, propositions, theorems and corollaries), together with Remark~\ref{rem:NH}(2),(3), Remark~4.3, Example~\ref{ex:basic} and the bound on $\delta(n)$ stated in Section~\ref{sec:open}, have been formalized in the proof assistant Lean~4 with the Mathlib library (Lean and Mathlib v4.36.0). The formalization contains no \texttt{sorry}, and the main theorems depend only on Lean's standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. In a few places the formal proof is more general or takes a different route: Theorem~\ref{thm:positiveNH} is proved over an arbitrary ring for an additively closed subset $L$, using an inclusion--exclusion form of polarization; Theorem~\ref{thm:body} only uses that every element of the kernel of the body map is nilpotent; Proposition~\ref{prop:symmetrization} is derived from polarization and the binomial formula; in Theorem~\ref{thm:construction} only the non-vanishing of the coefficients $\epsilon_S$ is proved, not their values; and the first part of Theorem~\ref{thm:clifford} is proved without the classification of real Clifford algebras, using the idempotent $(1+u)/2$ for an odd element $u$ with $u^2=1$. Not formalized are the bounds of Kuzmin and Razmyslov quoted in Remark~\ref{rem:NH}(2), Remark~\ref{rem:DMS} and the interpretation in Remark~5.8. The results mentioned in Remark~\ref{rem:further} are formalized in the same repository. The source code, with a table matching each Lean file to the paper, is available at
 \url{https://github.com/sig328k/positive-cones-grassmann}.
 
 \begin{thebibliography}{99}
@@ -452,6 +461,31 @@ arXiv:2610.37155 (2026).
 D.~Goel,
 \emph{Improving Razmyslov's (1974) bound: the Nagata--Higman index is at most $n^2-2$ for $n\ge3$},
 arXiv:2611.26641 (2026).
+
+\bibitem{AbelsVinberg}
+H.~Abels, E.~B.~Vinberg,
+\emph{Subsemigroups of nilpotent Lie groups},
+J.\ Lie Theory \textbf{30} (2020), 171--178.
+
+\bibitem{HilgertHofmann}
+J.~Hilgert, K.~H.~Hofmann,
+\emph{Semigroups in Lie groups, semialgebras in Lie algebras},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{288} (1985), 481--504, doi:10.1090/S0002-9947-1985-0776389-7.
+
+\bibitem{HofmannLawson}
+K.~H.~Hofmann, J.~D.~Lawson,
+\emph{The local theory of semigroups in nilpotent Lie groups},
+Semigroup Forum \textbf{23} (1981), 343--357.
+
+\bibitem{Meshulam}
+R.~Meshulam,
+\emph{On two extremal matrix problems},
+Linear Algebra Appl.\ \textbf{114/115} (1989), 261--271.
+
+\bibitem{SeguinsPazzis}
+C.~de~Seguins~Pazzis,
+\emph{Affine spaces of symmetric or alternating matrices with bounded rank},
+arXiv:1507.06213.
 
 \end{thebibliography}
 \end{document}

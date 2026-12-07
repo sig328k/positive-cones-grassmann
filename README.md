@@ -17,6 +17,7 @@ together with a complete **Lean 4 / Mathlib formalization** of its main results.
 | `paper/positive_cones_grassmann_ja.pdf` (`.tex`) | Paper, Japanese version (日本語版) |
 | `lean/` | Lean 4 formalization (Lean v4.36.0, Mathlib v4.36.0) |
 | `lean/README.md` | Correspondence table between the paper and the Lean files (in Japanese) |
+| `open_problems/solutions.md` | Notes (in Japanese) with answers to the open problems of Section 7, with proofs; all of them are formalized in Lean |
 
 ## Main results
 
@@ -25,10 +26,20 @@ together with a complete **Lean 4 / Mathlib formalization** of its main results.
 * **Theorem C.** On a local algebra $\mathbb{R} \oplus \mathfrak{n}$ the body is monotone for every $\mathbb{R}$-cone, and $\mathbb{R}$-cones correspond to pairs $(K, P_0)$; complete classification for the dual numbers.
 * **Theorem D.** $\mathrm{Cl}_{p,q}$ admits a non-trivial $\mathbb{R}$-cone iff $(p,q) \notin \{(0,1),(0,2)\}$.
 
+### Answers to the open problems (notes, not part of the paper)
+
+The notes `open_problems/solutions.md` contain the following results, all formalized in Lean. Related literature is recorded in Remark 7.5 of the paper.
+
+* **Problem 7.2.** $\delta(n) = \max_P \dim \mathrm{span}(P \cap \mathfrak m)$ equals $1$ for $n = 1$ and $2^n - n + (n \bmod 2)$ for $n \ge 2$. The combinatorial lemma used for the upper bound is a special case of a stronger bound on spaces of alternating matrices of bounded rank (Meshulam 1989; de Seguins Pazzis).
+* **Problem 7.3.** For $A = \Lambda_n \otimes \mathbb{R}[x_1,\dots,x_m]/(x_1^{k_1},\dots,x_m^{k_m})$ the nil index of the maximal ideal is $\sum(k_i - 1) + \lceil n/2 \rceil + 1$, and it is attained by positive elements with independent linear parts.
+* **Problem 7.1, $n = 2$.** Complete classification of the convex subsemigroups $K$ of the unipotent (Heisenberg) group, and of the maximal $K$ compatible with a given $P_0$. For closed convex cones the classification is known (Hilgert–Hofmann 1985, Hofmann–Lawson 1981); the notes extend it to arbitrary convex sets.
+* **Problem 7.4.** A positive cone invariant under the sign changes $\theta_j \mapsto -\theta_j$ (in particular under $GL(V)$) contains no non-zero nilpotent element.
+
 ## Lean formalization
 
 All lemmas, propositions, theorems and corollaries of Sections 2–6 (plus Remark 3.2 (2), (3), Remark 4.3, Example 5.5 and the bound on $\delta(n)$) are formalized **without `sorry`**.
-Not formalized: the Kuzmin/Razmyslov bounds quoted in Remark 3.2 (2), Remark 6.3, Remark 5.8 (interpretation) and the open problems of Section 7.
+The answers to the open problems in `open_problems/solutions.md` (Theorems 1–5 there) are formalized as well.
+Not formalized: the Kuzmin/Razmyslov bounds quoted in Remark 3.2 (2), Remark 6.3, Remark 5.8 (interpretation), and the parts of the open problems that remain open.
 
 ### Build
 
@@ -60,6 +71,10 @@ The GitHub Actions workflow in `.github/workflows/lean.yml` runs the same steps 
 | `Delta.lean` | Upper bound for $\delta(n)$ in Problem 7.2 |
 | `DivisionAlgebras.lean` | Lemma 6.1 |
 | `Clifford.lean`, `CliffordClassification.lean` | Theorem 6.2 (Theorem D) |
+| `Hierarchy.lean`, `WeightFilt.lean`, `DeltaLower.lean`, `Matching.lean`, `DeltaUpperCore.lean`, `DeltaUpper.lean` | Problem 7.2: $\delta(n)$ (notes, Theorem 1) |
+| `SuperLocalTools.lean`, `SuperLocalRealize.lean`, `SuperLocal.lean` | Problem 7.3 (notes, Theorem 2) |
+| `K2Classification.lean`, `K2ClassificationB.lean`, `MaxK2.lean` | Problem 7.1 for $n = 2$ (notes, Theorems 3, 4) |
+| `Functorial.lean` | Problem 7.4 (notes, Theorem 5) |
 
 (`Example65.lean` keeps its name from an earlier numbering of the paper, where this was Example 6.5.)
 
